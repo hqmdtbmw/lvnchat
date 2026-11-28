@@ -1,0 +1,89 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function creator() { return signedIn() && request.auth.token.email_verified == true; }
+    function admin() {
+      return creator() && get(/databases/$(database)/documents/platformAdmins/$(request.auth.uid)).data.active == true;
+    }
+    function owns(release) {
+      return creator() && get(/databases/$(database)/documents/cloudReleases/$(release)).data.owner == request.auth.uid;
+    }
+    function ownsAfter(release) {
+      return creator() && getAfter(/databases/$(database)/documents/cloudReleases/$(release)).data.owner == request.auth.uid;
+    }
+    function live(release, revision) {
+      return get(/databases/$(database)/documents/liveEpisodes/$(release)).data.revision == revision;
+    }
+    function payload() {
+      return request.resource.data.keys().hasOnly(['json']) && request.resource.data.json is string && request.resource.data.json.size() <= 480000;
+    }
+    match /platformAdmins/{uid} {
+      allow get: if creator() && request.auth.uid == uid;
+    }
+    match /platformUsage/{uid} {
+      allow get: if (signedIn() && request.auth.uid == uid) || admin();
+      allow list: if admin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['first', 'last'])
+        && request.resource.data.first == request.time && request.resource.data.last == request.time;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['last'])
+        && request.resource.data.last == request.time
+        && request.time - resource.data.last >= duration.value(6, 'h');
+    }
+    match /cloudReleases/{release} {
+      allow get: if owns(release);
+      allow list: if admin();
+      allow create: if creator() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.keys().hasOnly(['owner', 'latest']) && request.resource.data.latest == 1;
+      allow update: if owns(release)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['latest'])
+        && request.resource.data.latest == resource.data.latest + 1;
+      match /revisions/{revision} {
+        allow get, list: if owns(release);
+        allow create: if ownsAfter(release)
+          && request.resource.data.keys().hasOnly(['title', 'created', 'parts', 'eventKeys'])
+          && request.resource.data.created == request.time
+          && request.resource.data.title is string && request.resource.data.title.size() <= 160
+          && request.resource.data.eventKeys is list && request.resource.data.eventKeys.size() <= 256
+          && request.resource.data.parts is int && request.resource.data.parts > 0 && request.resource.data.parts <= 40;
+        match /payloads/{part} {
+          allow get: if owns(release) || live(release, revision);
+          allow create: if ownsAfter(release) && payload();
+        }
+        match /signals/{signal}/runs/{runId} {
+          allow list: if owns(release);
+          allow create: if signedIn()
+            && request.resource.data.keys().hasOnly(['run', 'at'])
+            && request.resource.data.run is string && request.resource.data.run.matches('^[0-9a-f-]{36}$')
+            && runId == request.auth.uid + '_' + request.resource.data.run
+            && request.resource.data.at == request.time
+            && signal in get(/databases/$(database)/documents/cloudReleases/$(release)/revisions/$(revision)).data.eventKeys
+            && ((signal == 'start' && live(release, revision))
+              || (signal != 'start' && exists(/databases/$(database)/documents/cloudReleases/$(release)/revisions/$(revision)/signals/start/runs/$(runId))));
+        }
+      }
+    }
+    match /reviewLinks/{token} {
+      allow get: if true;
+      allow create: if token.matches('^[0-9a-f]{64}$')
+        && ownsAfter(request.resource.data.release)
+        && request.resource.data.keys().hasOnly(['release', 'revision', 'parts'])
+        && request.resource.data.parts is int && request.resource.data.parts > 0 && request.resource.data.parts <= 40;
+      match /payloads/{part} {
+        allow get: if true;
+        allow create: if ownsAfter(getAfter(/databases/$(database)/documents/reviewLinks/$(token)).data.release) && payload();
+      }
+    }
+    match /liveEpisodes/{release} {
+      allow get: if true;
+      allow list: if admin();
+      allow create, update: if owns(release)
+        && request.resource.data.keys().hasOnly(['revision', 'parts'])
+        && request.resource.data.revision is string
+        && request.resource.data.parts == get(/databases/$(database)/documents/cloudReleases/$(release)/revisions/$(request.resource.data.revision)).data.parts;
+      allow delete: if owns(release);
+    }
+  }
+}

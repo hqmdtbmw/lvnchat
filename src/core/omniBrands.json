@@ -1,0 +1,1142 @@
+[
+  {
+    "name": "Paystack",
+    "domain": "paystack.com",
+    "category": "Finance & Banks",
+    "color": "#00C3F7",
+    "urls": [
+      "https://api.iconify.design/simple-icons/paystack.svg",
+      "https://logos.hunter.io/paystack.com",
+      "https://a.favicon.im/paystack.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/paystack.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Flutterwave",
+    "domain": "flutterwave.com",
+    "category": "Finance & Banks",
+    "color": "#F5A623",
+    "urls": [
+      "https://api.iconify.design/simple-icons/flutterwave.svg",
+      "https://logos.hunter.io/flutterwave.com",
+      "https://a.favicon.im/flutterwave.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/flutterwave.com?fallback=false"
+    ]
+  },
+  {
+    "name": "GTBank (GTCO)",
+    "domain": "gtbank.com",
+    "category": "Finance & Banks",
+    "color": "#DD4F05",
+    "urls": [
+      "https://logos.hunter.io/gtbank.com",
+      "https://a.favicon.im/gtbank.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/gtbank.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Access Bank",
+    "domain": "accessbankplc.com",
+    "category": "Finance & Banks",
+    "color": "#FF6600",
+    "urls": [
+      "https://logos.hunter.io/accessbankplc.com",
+      "https://a.favicon.im/accessbankplc.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/accessbankplc.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Zenith Bank",
+    "domain": "zenithbank.com",
+    "category": "Finance & Banks",
+    "color": "#E31837",
+    "urls": [
+      "https://logos.hunter.io/zenithbank.com",
+      "https://a.favicon.im/zenithbank.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/zenithbank.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Moniepoint",
+    "domain": "moniepoint.com",
+    "category": "Finance & Banks",
+    "color": "#0361F0",
+    "urls": [
+      "https://logos.hunter.io/moniepoint.com",
+      "https://a.favicon.im/moniepoint.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/moniepoint.com?fallback=false"
+    ]
+  },
+  {
+    "name": "OPay",
+    "domain": "opayweb.com",
+    "category": "Finance & Banks",
+    "color": "#1DCF9F",
+    "urls": [
+      "https://logos.hunter.io/opayweb.com",
+      "https://a.favicon.im/opayweb.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/opayweb.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Kuda Bank",
+    "domain": "kuda.com",
+    "category": "Finance & Banks",
+    "color": "#40196D",
+    "urls": [
+      "https://logos.hunter.io/kuda.com",
+      "https://a.favicon.im/kuda.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/kuda.com?fallback=false"
+    ]
+  },
+  {
+    "name": "PiggyVest",
+    "domain": "piggyvest.com",
+    "category": "Finance & Banks",
+    "color": "#0D60D8",
+    "urls": [
+      "https://logos.hunter.io/piggyvest.com",
+      "https://a.favicon.im/piggyvest.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/piggyvest.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Interswitch",
+    "domain": "interswitchgroup.com",
+    "category": "Finance & Banks",
+    "color": "#00425F",
+    "urls": [
+      "https://logos.hunter.io/interswitchgroup.com",
+      "https://a.favicon.im/interswitchgroup.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/interswitchgroup.com?fallback=false"
+    ]
+  },
+  {
+    "name": "First Bank of Nigeria",
+    "domain": "firstbanknigeria.com",
+    "category": "Finance & Banks",
+    "color": "#003B65",
+    "urls": [
+      "https://logos.hunter.io/firstbanknigeria.com",
+      "https://a.favicon.im/firstbanknigeria.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/firstbanknigeria.com?fallback=false"
+    ]
+  },
+  {
+    "name": "UBA Group",
+    "domain": "ubagroup.com",
+    "category": "Finance & Banks",
+    "color": "#D71920",
+    "urls": [
+      "https://logos.hunter.io/ubagroup.com",
+      "https://a.favicon.im/ubagroup.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/ubagroup.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Dangote Group",
+    "domain": "dangote.com",
+    "category": "Food & Consumer",
+    "color": "#003366",
+    "urls": [
+      "https://logos.hunter.io/dangote.com",
+      "https://a.favicon.im/dangote.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/dangote.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Jumia",
+    "domain": "jumia.com.ng",
+    "category": "E-Commerce",
+    "color": "#F68B1E",
+    "urls": [
+      "https://logos.hunter.io/jumia.com.ng",
+      "https://a.favicon.im/jumia.com.ng?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/jumia.com.ng?fallback=false"
+    ]
+  },
+  {
+    "name": "Globacom (Glo)",
+    "domain": "gloworld.com",
+    "category": "Telecoms",
+    "color": "#50B651",
+    "urls": [
+      "https://logos.hunter.io/gloworld.com",
+      "https://a.favicon.im/gloworld.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/gloworld.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Air Peace",
+    "domain": "flyairpeace.com",
+    "category": "Travel & Airlines",
+    "color": "#004B93",
+    "urls": [
+      "https://logos.hunter.io/flyairpeace.com",
+      "https://a.favicon.im/flyairpeace.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/flyairpeace.com?fallback=false"
+    ]
+  },
+  {
+    "name": "MTN Group",
+    "domain": "mtn.com",
+    "category": "Telecoms",
+    "color": "#FFCB05",
+    "urls": [
+      "https://logos.hunter.io/mtn.com",
+      "https://a.favicon.im/mtn.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/mtn.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Standard Bank",
+    "domain": "standardbank.com",
+    "category": "Finance & Banks",
+    "color": "#0033A1",
+    "urls": [
+      "https://logos.hunter.io/standardbank.com",
+      "https://a.favicon.im/standardbank.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/standardbank.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Safaricom",
+    "domain": "safaricom.co.ke",
+    "category": "Telecoms",
+    "color": "#43B02A",
+    "urls": [
+      "https://logos.hunter.io/safaricom.co.ke",
+      "https://a.favicon.im/safaricom.co.ke?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/safaricom.co.ke?fallback=false"
+    ]
+  },
+  {
+    "name": "Hubtel",
+    "domain": "hubtel.com",
+    "category": "Finance & Banks",
+    "color": "#00BFA5",
+    "urls": [
+      "https://avatars.githubusercontent.com/u/5153993?v=4",
+      "https://logos.hunter.io/hubtel.com",
+      "https://a.favicon.im/hubtel.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/hubtel.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Fawry",
+    "domain": "fawry.com",
+    "category": "Finance & Banks",
+    "color": "#FFD100",
+    "urls": [
+      "https://logos.hunter.io/fawry.com",
+      "https://a.favicon.im/fawry.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/fawry.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Apple",
+    "domain": "apple.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/apple.svg",
+      "https://logos.hunter.io/apple.com",
+      "https://a.favicon.im/apple.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/apple.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Google",
+    "domain": "google.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/google-icon.svg",
+      "https://logos.hunter.io/google.com",
+      "https://a.favicon.im/google.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/google.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Microsoft",
+    "domain": "microsoft.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/microsoft-icon.svg",
+      "https://logos.hunter.io/microsoft.com",
+      "https://a.favicon.im/microsoft.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/microsoft.com?fallback=false"
+    ]
+  },
+  {
+    "name": "OpenAI",
+    "domain": "openai.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/openai-icon.svg",
+      "https://logos.hunter.io/openai.com",
+      "https://a.favicon.im/openai.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/openai.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Anthropic",
+    "domain": "anthropic.com",
+    "category": "Tech & AI",
+    "color": "#D97757",
+    "urls": [
+      "https://api.iconify.design/simple-icons/anthropic.svg",
+      "https://logos.hunter.io/anthropic.com",
+      "https://a.favicon.im/anthropic.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/anthropic.com?fallback=false"
+    ]
+  },
+  {
+    "name": "NVIDIA",
+    "domain": "nvidia.com",
+    "category": "Tech & AI",
+    "color": "#76B900",
+    "urls": [
+      "https://api.iconify.design/simple-icons/nvidia.svg",
+      "https://logos.hunter.io/nvidia.com",
+      "https://a.favicon.im/nvidia.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/nvidia.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Amazon",
+    "domain": "amazon.com",
+    "category": "E-Commerce",
+    "color": "#FF9900",
+    "urls": [
+      "https://api.iconify.design/cib/amazon.svg",
+      "https://logos.hunter.io/amazon.com",
+      "https://a.favicon.im/amazon.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/amazon.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Meta",
+    "domain": "meta.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/meta-icon.svg",
+      "https://logos.hunter.io/meta.com",
+      "https://a.favicon.im/meta.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/meta.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Tesla",
+    "domain": "tesla.com",
+    "category": "Automotive",
+    "color": "#CC0000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/tesla.svg",
+      "https://logos.hunter.io/tesla.com",
+      "https://a.favicon.im/tesla.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/tesla.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Stripe",
+    "domain": "stripe.com",
+    "category": "Finance & Banks",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/stripe.svg",
+      "https://logos.hunter.io/stripe.com",
+      "https://a.favicon.im/stripe.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/stripe.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Netflix",
+    "domain": "netflix.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/netflix-icon.svg",
+      "https://logos.hunter.io/netflix.com",
+      "https://a.favicon.im/netflix.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/netflix.com?fallback=false"
+    ]
+  },
+  {
+    "name": "YouTube",
+    "domain": "youtube.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/youtube-icon.svg",
+      "https://logos.hunter.io/youtube.com",
+      "https://a.favicon.im/youtube.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/youtube.com?fallback=false"
+    ]
+  },
+  {
+    "name": "GitHub",
+    "domain": "github.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/github-icon.svg",
+      "https://logos.hunter.io/github.com",
+      "https://a.favicon.im/github.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/github.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Figma",
+    "domain": "figma.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/figma.svg",
+      "https://logos.hunter.io/figma.com",
+      "https://a.favicon.im/figma.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/figma.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Slack",
+    "domain": "slack.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/slack-icon.svg",
+      "https://logos.hunter.io/slack.com",
+      "https://a.favicon.im/slack.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/slack.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Discord",
+    "domain": "discord.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/discord-icon.svg",
+      "https://logos.hunter.io/discord.com",
+      "https://a.favicon.im/discord.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/discord.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Notion",
+    "domain": "notion.so",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/notion-icon.svg",
+      "https://logos.hunter.io/notion.so",
+      "https://a.favicon.im/notion.so?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/notion.so?fallback=false"
+    ]
+  },
+  {
+    "name": "Airbnb",
+    "domain": "airbnb.com",
+    "category": "Travel & Airlines",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/airbnb-icon.svg",
+      "https://logos.hunter.io/airbnb.com",
+      "https://a.favicon.im/airbnb.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/airbnb.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Uber",
+    "domain": "uber.com",
+    "category": "Travel & Airlines",
+    "color": "#000000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/uber.svg",
+      "https://logos.hunter.io/uber.com",
+      "https://a.favicon.im/uber.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/uber.com?fallback=false"
+    ]
+  },
+  {
+    "name": "PayPal",
+    "domain": "paypal.com",
+    "category": "Finance & Banks",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/paypal.svg",
+      "https://logos.hunter.io/paypal.com",
+      "https://a.favicon.im/paypal.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/paypal.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Visa",
+    "domain": "visa.com",
+    "category": "Finance & Banks",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/visa.svg",
+      "https://logos.hunter.io/visa.com",
+      "https://a.favicon.im/visa.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/visa.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Mastercard",
+    "domain": "mastercard.com",
+    "category": "Finance & Banks",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/mastercard.svg",
+      "https://logos.hunter.io/mastercard.com",
+      "https://a.favicon.im/mastercard.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/mastercard.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Nike",
+    "domain": "nike.com",
+    "category": "Food & Consumer",
+    "color": "#111111",
+    "urls": [
+      "https://api.iconify.design/simple-icons/nike.svg",
+      "https://logos.hunter.io/nike.com",
+      "https://a.favicon.im/nike.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/nike.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Coca-Cola",
+    "domain": "coca-cola.com",
+    "category": "Food & Consumer",
+    "color": "#F40009",
+    "urls": [
+      "https://api.iconify.design/simple-icons/cocacola.svg",
+      "https://logos.hunter.io/coca-cola.com",
+      "https://a.favicon.im/coca-cola.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/coca-cola.com?fallback=false"
+    ]
+  },
+  {
+    "name": "McDonald’s",
+    "domain": "mcdonalds.com",
+    "category": "Food & Consumer",
+    "color": "#FBC817",
+    "urls": [
+      "https://api.iconify.design/simple-icons/mcdonalds.svg",
+      "https://logos.hunter.io/mcdonalds.com",
+      "https://a.favicon.im/mcdonalds.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/mcdonalds.com?fallback=false"
+    ]
+  },
+  {
+    "name": "SpaceX",
+    "domain": "spacex.com",
+    "category": "Travel & Airlines",
+    "color": "#005288",
+    "urls": [
+      "https://api.iconify.design/simple-icons/spacex.svg",
+      "https://logos.hunter.io/spacex.com",
+      "https://a.favicon.im/spacex.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/spacex.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Cloudflare",
+    "domain": "cloudflare.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/cloudflare-icon.svg",
+      "https://logos.hunter.io/cloudflare.com",
+      "https://a.favicon.im/cloudflare.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/cloudflare.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Vercel",
+    "domain": "vercel.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/vercel-icon.svg",
+      "https://logos.hunter.io/vercel.com",
+      "https://a.favicon.im/vercel.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/vercel.com?fallback=false"
+    ]
+  },
+  {
+    "name": "X (Twitter)",
+    "domain": "x.com",
+    "category": "Social & Media",
+    "color": "#000000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/x.svg",
+      "https://logos.hunter.io/x.com",
+      "https://a.favicon.im/x.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/x.com?fallback=false"
+    ]
+  },
+  {
+    "name": "WhatsApp",
+    "domain": "whatsapp.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/whatsapp-icon.svg",
+      "https://logos.hunter.io/whatsapp.com",
+      "https://a.favicon.im/whatsapp.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/whatsapp.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Instagram",
+    "domain": "instagram.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/instagram-icon.svg",
+      "https://logos.hunter.io/instagram.com",
+      "https://a.favicon.im/instagram.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/instagram.com?fallback=false"
+    ]
+  },
+  {
+    "name": "LinkedIn",
+    "domain": "linkedin.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/linkedin-icon.svg",
+      "https://logos.hunter.io/linkedin.com",
+      "https://a.favicon.im/linkedin.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/linkedin.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Adobe",
+    "domain": "adobe.com",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/adobe-icon.svg",
+      "https://logos.hunter.io/adobe.com",
+      "https://a.favicon.im/adobe.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/adobe.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Coinbase",
+    "domain": "coinbase.com",
+    "category": "Crypto & Web3",
+    "color": "#0052FF",
+    "urls": [
+      "https://api.iconify.design/simple-icons/coinbase.svg",
+      "https://logos.hunter.io/coinbase.com",
+      "https://a.favicon.im/coinbase.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/coinbase.com?fallback=false"
+    ]
+  },
+  {
+    "name": "BBC",
+    "domain": "bbc.com",
+    "category": "Social & Media",
+    "color": "#000000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/bbc.svg",
+      "https://logos.hunter.io/bbc.com",
+      "https://a.favicon.im/bbc.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/bbc.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Revolut",
+    "domain": "revolut.com",
+    "category": "Finance & Banks",
+    "color": "#0075EB",
+    "urls": [
+      "https://api.iconify.design/simple-icons/revolut.svg",
+      "https://logos.hunter.io/revolut.com",
+      "https://a.favicon.im/revolut.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/revolut.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Wise",
+    "domain": "wise.com",
+    "category": "Finance & Banks",
+    "color": "#9FE870",
+    "urls": [
+      "https://api.iconify.design/simple-icons/wise.svg",
+      "https://logos.hunter.io/wise.com",
+      "https://a.favicon.im/wise.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/wise.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Vodafone",
+    "domain": "vodafone.com",
+    "category": "Telecoms",
+    "color": "#E60000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/vodafone.svg",
+      "https://logos.hunter.io/vodafone.com",
+      "https://a.favicon.im/vodafone.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/vodafone.com?fallback=false"
+    ]
+  },
+  {
+    "name": "BMW",
+    "domain": "bmw.com",
+    "category": "Automotive",
+    "color": "#0066B1",
+    "urls": [
+      "https://api.iconify.design/simple-icons/bmw.svg",
+      "https://logos.hunter.io/bmw.com",
+      "https://a.favicon.im/bmw.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/bmw.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Mercedes-Benz",
+    "domain": "mercedes-benz.com",
+    "category": "Automotive",
+    "color": "#000000",
+    "urls": [
+      "https://logos.hunter.io/mercedes-benz.com",
+      "https://a.favicon.im/mercedes-benz.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/mercedes-benz.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Volkswagen",
+    "domain": "vw.com",
+    "category": "Automotive",
+    "color": "#151F5D",
+    "urls": [
+      "https://api.iconify.design/simple-icons/volkswagen.svg",
+      "https://logos.hunter.io/vw.com",
+      "https://a.favicon.im/vw.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/vw.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Porsche",
+    "domain": "porsche.com",
+    "category": "Automotive",
+    "color": "#B12B28",
+    "urls": [
+      "https://api.iconify.design/simple-icons/porsche.svg",
+      "https://logos.hunter.io/porsche.com",
+      "https://a.favicon.im/porsche.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/porsche.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Adidas",
+    "domain": "adidas.com",
+    "category": "Food & Consumer",
+    "color": "#000000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/adidas.svg",
+      "https://logos.hunter.io/adidas.com",
+      "https://a.favicon.im/adidas.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/adidas.com?fallback=false"
+    ]
+  },
+  {
+    "name": "SAP",
+    "domain": "sap.com",
+    "category": "Tech & AI",
+    "color": "#0FAAFF",
+    "urls": [
+      "https://api.iconify.design/simple-icons/sap.svg",
+      "https://logos.hunter.io/sap.com",
+      "https://a.favicon.im/sap.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/sap.com?fallback=false"
+    ]
+  },
+  {
+    "name": "DHL",
+    "domain": "dhl.com",
+    "category": "E-Commerce",
+    "color": "#FFCC00",
+    "urls": [
+      "https://api.iconify.design/simple-icons/dhl.svg",
+      "https://logos.hunter.io/dhl.com",
+      "https://a.favicon.im/dhl.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/dhl.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Sony",
+    "domain": "sony.com",
+    "category": "Tech & AI",
+    "color": "#000000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/sony.svg",
+      "https://logos.hunter.io/sony.com",
+      "https://a.favicon.im/sony.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/sony.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Nintendo",
+    "domain": "nintendo.com",
+    "category": "Gaming",
+    "color": "#E60012",
+    "urls": [
+      "https://api.iconify.design/simple-icons/nintendo.svg",
+      "https://logos.hunter.io/nintendo.com",
+      "https://a.favicon.im/nintendo.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/nintendo.com?fallback=false"
+    ]
+  },
+  {
+    "name": "PlayStation",
+    "domain": "playstation.com",
+    "category": "Gaming",
+    "color": "#003791",
+    "urls": [
+      "https://api.iconify.design/simple-icons/playstation.svg",
+      "https://logos.hunter.io/playstation.com",
+      "https://a.favicon.im/playstation.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/playstation.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Toyota",
+    "domain": "toyota.com",
+    "category": "Automotive",
+    "color": "#EB0A1E",
+    "urls": [
+      "https://api.iconify.design/simple-icons/toyota.svg",
+      "https://logos.hunter.io/toyota.com",
+      "https://a.favicon.im/toyota.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/toyota.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Honda",
+    "domain": "honda.com",
+    "category": "Automotive",
+    "color": "#E40521",
+    "urls": [
+      "https://api.iconify.design/simple-icons/honda.svg",
+      "https://logos.hunter.io/honda.com",
+      "https://a.favicon.im/honda.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/honda.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Samsung",
+    "domain": "samsung.com",
+    "category": "Tech & AI",
+    "color": "#1428A0",
+    "urls": [
+      "https://api.iconify.design/simple-icons/samsung.svg",
+      "https://logos.hunter.io/samsung.com",
+      "https://a.favicon.im/samsung.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/samsung.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Hyundai",
+    "domain": "hyundai.com",
+    "category": "Automotive",
+    "color": "#002C5F",
+    "urls": [
+      "https://api.iconify.design/simple-icons/hyundai.svg",
+      "https://logos.hunter.io/hyundai.com",
+      "https://a.favicon.im/hyundai.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/hyundai.com?fallback=false"
+    ]
+  },
+  {
+    "name": "TikTok",
+    "domain": "tiktok.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/tiktok-icon.svg",
+      "https://logos.hunter.io/tiktok.com",
+      "https://a.favicon.im/tiktok.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/tiktok.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Alibaba",
+    "domain": "alibaba.com",
+    "category": "E-Commerce",
+    "color": "#FF6A00",
+    "urls": [
+      "https://api.iconify.design/simple-icons/alibabadotcom.svg",
+      "https://logos.hunter.io/alibaba.com",
+      "https://a.favicon.im/alibaba.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/alibaba.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Huawei",
+    "domain": "huawei.com",
+    "category": "Telecoms",
+    "color": "#FF0000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/huawei.svg",
+      "https://logos.hunter.io/huawei.com",
+      "https://a.favicon.im/huawei.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/huawei.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Xiaomi",
+    "domain": "mi.com",
+    "category": "Tech & AI",
+    "color": "#FF6900",
+    "urls": [
+      "https://api.iconify.design/simple-icons/xiaomi.svg",
+      "https://logos.hunter.io/mi.com",
+      "https://a.favicon.im/mi.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/mi.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Tata Group",
+    "domain": "tata.com",
+    "category": "Automotive",
+    "color": "#486AAE",
+    "urls": [
+      "https://api.iconify.design/simple-icons/tata.svg",
+      "https://logos.hunter.io/tata.com",
+      "https://a.favicon.im/tata.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/tata.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Razorpay",
+    "domain": "razorpay.com",
+    "category": "Finance & Banks",
+    "color": "#0C2451",
+    "urls": [
+      "https://api.iconify.design/simple-icons/razorpay.svg",
+      "https://logos.hunter.io/razorpay.com",
+      "https://a.favicon.im/razorpay.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/razorpay.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Zomato",
+    "domain": "zomato.com",
+    "category": "Food & Consumer",
+    "color": "#E23744",
+    "urls": [
+      "https://api.iconify.design/simple-icons/zomato.svg",
+      "https://logos.hunter.io/zomato.com",
+      "https://a.favicon.im/zomato.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/zomato.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Mistral AI",
+    "domain": "mistral.ai",
+    "category": "Tech & AI",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/mistral-ai-icon.svg",
+      "https://logos.hunter.io/mistral.ai",
+      "https://a.favicon.im/mistral.ai?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/mistral.ai?fallback=false"
+    ]
+  },
+  {
+    "name": "Spotify",
+    "domain": "spotify.com",
+    "category": "Social & Media",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/logos/spotify-icon.svg",
+      "https://logos.hunter.io/spotify.com",
+      "https://a.favicon.im/spotify.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/spotify.com?fallback=false"
+    ]
+  },
+  {
+    "name": "IKEA",
+    "domain": "ikea.com",
+    "category": "E-Commerce",
+    "color": "#0058A3",
+    "urls": [
+      "https://api.iconify.design/simple-icons/ikea.svg",
+      "https://logos.hunter.io/ikea.com",
+      "https://a.favicon.im/ikea.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/ikea.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Shopify",
+    "domain": "shopify.com",
+    "category": "E-Commerce",
+    "color": "#7AB55C",
+    "urls": [
+      "https://api.iconify.design/simple-icons/shopify.svg",
+      "https://logos.hunter.io/shopify.com",
+      "https://a.favicon.im/shopify.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/shopify.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Nubank",
+    "domain": "nubank.com.br",
+    "category": "Finance & Banks",
+    "color": "#820AD1",
+    "urls": [
+      "https://api.iconify.design/simple-icons/nubank.svg",
+      "https://logos.hunter.io/nubank.com.br",
+      "https://a.favicon.im/nubank.com.br?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/nubank.com.br?fallback=false"
+    ]
+  },
+  {
+    "name": "Emirates",
+    "domain": "emirates.com",
+    "category": "Travel & Airlines",
+    "color": "#D71921",
+    "urls": [
+      "https://api.iconify.design/simple-icons/emirates.svg",
+      "https://logos.hunter.io/emirates.com",
+      "https://a.favicon.im/emirates.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/emirates.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Grab",
+    "domain": "grab.com",
+    "category": "Travel & Airlines",
+    "color": "#00B14F",
+    "urls": [
+      "https://api.iconify.design/simple-icons/grab.svg",
+      "https://logos.hunter.io/grab.com",
+      "https://a.favicon.im/grab.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/grab.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Canva",
+    "domain": "canva.com",
+    "category": "Tech & AI",
+    "color": "#00C4CC",
+    "urls": [
+      "https://api.iconify.design/simple-icons/canva.svg",
+      "https://logos.hunter.io/canva.com",
+      "https://a.favicon.im/canva.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/canva.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Ferrari",
+    "domain": "ferrari.com",
+    "category": "Automotive",
+    "color": "#D40000",
+    "urls": [
+      "https://api.iconify.design/simple-icons/ferrari.svg",
+      "https://logos.hunter.io/ferrari.com",
+      "https://a.favicon.im/ferrari.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/ferrari.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Nokia",
+    "domain": "nokia.com",
+    "category": "Telecoms",
+    "color": "#124191",
+    "urls": [
+      "https://api.iconify.design/simple-icons/nokia.svg",
+      "https://logos.hunter.io/nokia.com",
+      "https://a.favicon.im/nokia.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/nokia.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Bitcoin",
+    "domain": "bitcoin.org",
+    "category": "Crypto & Web3",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/cryptocurrency-color/btc.svg",
+      "https://logos.hunter.io/bitcoin.org",
+      "https://a.favicon.im/bitcoin.org?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/bitcoin.org?fallback=false"
+    ]
+  },
+  {
+    "name": "Ethereum",
+    "domain": "ethereum.org",
+    "category": "Crypto & Web3",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/cryptocurrency-color/eth.svg",
+      "https://logos.hunter.io/ethereum.org",
+      "https://a.favicon.im/ethereum.org?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/ethereum.org?fallback=false"
+    ]
+  },
+  {
+    "name": "Solana",
+    "domain": "solana.com",
+    "category": "Crypto & Web3",
+    "color": "#373737",
+    "urls": [
+      "https://api.iconify.design/cryptocurrency-color/sol.svg",
+      "https://logos.hunter.io/solana.com",
+      "https://a.favicon.im/solana.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/solana.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Nomba",
+    "domain": "nomba.com",
+    "category": "Nigerian Fintech",
+    "color": "#374151",
+    "aliases": [
+      "Nomba POS"
+    ],
+    "urls": [
+      "https://logos.hunter.io/nomba.com",
+      "https://a.favicon.im/nomba.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/nomba.com?fallback=false"
+    ]
+  },
+  {
+    "name": "Remita",
+    "domain": "remita.net",
+    "category": "Nigerian Fintech",
+    "color": "#374151",
+    "aliases": [
+      "Remita Payments"
+    ],
+    "urls": [
+      "https://logos.hunter.io/remita.net",
+      "https://a.favicon.im/remita.net?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/remita.net?fallback=false"
+    ]
+  },
+  {
+    "name": "DeepSeek",
+    "domain": "deepseek.com",
+    "category": "AI",
+    "color": "#374151",
+    "aliases": [
+      "DeepSeek AI",
+      "DeepSeek Chat"
+    ],
+    "urls": [
+      "https://logos.hunter.io/deepseek.com",
+      "https://a.favicon.im/deepseek.com?larger=true&throw-error-on-404=true",
+      "https://unavatar.io/deepseek.com?fallback=false"
+    ]
+  }
+]

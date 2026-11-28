@@ -1,0 +1,49 @@
+.site-shell { min-height:100dvh; display:flex; flex-direction:column; background:var(--ui-white); color:var(--ui-ink); font-family:var(--ui-font); }
+.site-nav,.site-footer { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px 24px; width:min(100% - 32px,1100px); margin-inline:auto; padding-block:18px; }
+.site-nav { border-bottom:1px solid var(--ui-line); }
+.site-nav nav,.site-footer nav,.site-actions,.site-tabs { display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; }
+.site-shell a { color:var(--ui-ink); text-underline-offset:.2em; }
+.site-shell a:is(:hover,[aria-current]) { text-decoration:underline; }
+.site-shell :is(button,a,input):focus-visible { outline:2px solid var(--ui-solid); outline-offset:3px; }
+.site-shell .site-brand { display:flex; align-items:center; gap:8px; color:var(--ui-solid); font-size:26px; font-weight:750; letter-spacing:-.06em; text-decoration:none; }
+.site-brand img { width:37px; height:37px; }
+.site-launch,.site-shell button { display:inline-flex; gap:6px; align-items:center; justify-content:center; min-height:38px; border:1px solid var(--ui-line); border-radius:999px; padding:7px 14px; background:var(--ui-white); cursor:pointer; font-weight:650; text-decoration:none; transition:background-color 160ms, border-color 160ms, transform 180ms var(--ui-ease); }
+.site-launch:hover,.site-shell button:enabled:hover { background-color:var(--ui-canvas); border-color:#bbb; }
+.site-launch:active,.site-shell button:enabled:active { transform:scale(.97); }
+.site-shell button:disabled { opacity:.55; cursor:wait; }
+.site-main { width:min(100% - 32px,1000px); margin:clamp(28px,6vw,72px) auto; flex:1; }
+.site-heading { margin-bottom:25px; }
+.site-icon { display:grid; place-items:center; width:49px; height:49px; border-radius:50%; background:var(--ui-canvas); color:var(--ui-ink); margin-bottom:12px; }
+.site-heading h1 { font-size:clamp(29px,6vw,55px); line-height:1.12; font-weight:760; letter-spacing:-.05em; margin:0; }
+.site-heading p { color:var(--ui-muted); margin:8px 0 0; }
+.site-grid,.site-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; }
+.site-main article { border:1px solid var(--ui-line); border-radius:24px; padding:clamp(15px,3vw,24px); background:var(--ui-white); }
+.site-main article h2 { font-weight:700; font-size:16px; overflow-wrap:anywhere; }
+.site-main article p { margin:7px 0; color:var(--ui-muted); line-height:1.58; }
+.site-metrics article { display:grid; gap:8px; align-content:start; color:var(--ui-muted); }
+.site-metrics article strong { color:var(--ui-solid); font-size:34px; line-height:1; font-variant-numeric:tabular-nums; }
+.site-dashboard-footer { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; justify-content:space-between; margin-top:16px; }
+.site-form { max-width:550px; }
+.site-form form { display:grid; gap:12px; margin-top:15px; }
+.site-form form label { display:grid; gap:5px; font-weight:650; }
+.site-form form input { border:1px solid var(--ui-line); border-radius:16px; min-height:44px; padding:9px 12px; }
+.site-shell .site-primary,.site-tabs button[aria-pressed="true"] { background:var(--ui-solid); border-color:var(--ui-solid); color:var(--ui-white); }
+.site-shell .site-primary:enabled:hover,.site-tabs button[aria-pressed="true"]:enabled:hover { background:#333; border-color:#333; }
+.site-toggle { display:flex; align-items:center; gap:10px; margin-top:15px; }
+.site-toggle input { width:19px; height:19px; accent-color:var(--ui-solid); }
+.site-actions { margin-top:15px; }
+.site-footer { border-top:1px solid var(--ui-line); color:var(--ui-muted); font-size:13px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-heading,.site-metrics { animation:site-enter 220ms var(--ui-ease) both; }
+}
+
+@keyframes site-enter {
+  from { opacity:.4; transform:translateY(5px); }
+  to { opacity:1; transform:none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-launch,.site-shell button { transition:none; }
+  .site-launch:active,.site-shell button:enabled:active { transform:none; }
+}

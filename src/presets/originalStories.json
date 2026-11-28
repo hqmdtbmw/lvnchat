@@ -1,0 +1,1701 @@
+[
+  {
+    "id": "programmers-only-original-v1",
+    "title": "PROGRAMMERS ONLY · Original",
+    "subtitle": "C, C++, JavaScript, Python, Rust, HTML, CSS, PHP, Go, Assembly, ChatGPT",
+    "platform": "whatsapp",
+    "isGroup": true,
+    "povParticipantId": "cast-11",
+    "participants": [
+      {
+        "id": "cast-0",
+        "name": "C",
+        "color": "#3949AB",
+        "badge": "C",
+        "avatarType": "procedural-logo",
+        "avatarKey": "C"
+      },
+      {
+        "id": "cast-1",
+        "name": "C++",
+        "color": "#00599C",
+        "badge": "C++",
+        "avatarType": "procedural-logo",
+        "avatarKey": "C++"
+      },
+      {
+        "id": "cast-2",
+        "name": "JavaScript",
+        "color": "#b45309",
+        "badge": "JS",
+        "avatarType": "procedural-logo",
+        "avatarKey": "JavaScript"
+      },
+      {
+        "id": "cast-3",
+        "name": "Python",
+        "color": "#2563eb",
+        "badge": "PY",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Python"
+      },
+      {
+        "id": "cast-4",
+        "name": "Rust",
+        "color": "#c2410c",
+        "badge": "RS",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Rust"
+      },
+      {
+        "id": "cast-5",
+        "name": "HTML",
+        "color": "#E34F26",
+        "badge": "5",
+        "avatarType": "procedural-logo",
+        "avatarKey": "HTML"
+      },
+      {
+        "id": "cast-6",
+        "name": "CSS",
+        "color": "#1572B6",
+        "badge": "3",
+        "avatarType": "procedural-logo",
+        "avatarKey": "CSS"
+      },
+      {
+        "id": "cast-7",
+        "name": "PHP",
+        "color": "#6366f1",
+        "badge": "PHP",
+        "avatarType": "procedural-logo",
+        "avatarKey": "PHP"
+      },
+      {
+        "id": "cast-8",
+        "name": "Go",
+        "color": "#0891b2",
+        "badge": "GO",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Go"
+      },
+      {
+        "id": "cast-9",
+        "name": "Assembly",
+        "color": "#b45309",
+        "badge": "ASM",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Assembly"
+      },
+      {
+        "id": "cast-10",
+        "name": "ChatGPT",
+        "color": "#10a37f",
+        "badge": "AI",
+        "avatarType": "procedural-logo",
+        "avatarKey": "ChatGPT"
+      },
+      {
+        "id": "cast-11",
+        "name": "You",
+        "color": "#16856b",
+        "badge": "Yo",
+        "avatarType": "procedural-logo",
+        "avatarKey": "You"
+      }
+    ],
+    "messages": [
+      {
+        "id": "p1",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "C created the group",
+        "time": "09:00",
+        "isMe": false,
+        "delayBefore": 900
+      },
+      {
+        "id": "p2",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "C",
+        "text": "Welcome kids. I made most of you.",
+        "time": "09:00",
+        "isMe": false,
+        "color": "#3949AB",
+        "badge": "C"
+      },
+      {
+        "id": "p3",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "C++",
+        "text": "I'm C, but with classes.",
+        "time": "09:00",
+        "isMe": false,
+        "color": "#00599C",
+        "badge": "C++"
+      },
+      {
+        "id": "p4",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "C",
+        "text": "You're C with problems.",
+        "time": "09:01",
+        "isMe": false,
+        "color": "#3949AB",
+        "badge": "C",
+        "replyTo": {
+          "targetId": "p3",
+          "sender": "C++",
+          "text": "I'm C, but with classes.",
+          "color": "#00599C",
+          "senderName": "C++"
+        }
+      },
+      {
+        "id": "p5",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "Hi everyone!! 1 + '1' = '11' 😄",
+        "time": "09:01",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p6",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "That's wrong.",
+        "time": "09:01",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY",
+        "replyTo": {
+          "targetId": "p5",
+          "sender": "JavaScript",
+          "text": "Hi everyone!! 1 + '1' = '11' 😄",
+          "color": "#b45309",
+          "senderName": "JavaScript"
+        }
+      },
+      {
+        "id": "p7",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "'11' - 1 = 10 😄",
+        "time": "09:02",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p8",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "I'm the most popular language now. Even scientists use me.",
+        "time": "09:02",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p9",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "Is your memory safe?",
+        "time": "09:03",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS",
+        "replyTo": {
+          "targetId": "p8",
+          "sender": "Python",
+          "text": "I'm the most popular language now. Even scientists use me.",
+          "color": "#2563eb",
+          "senderName": "Python"
+        }
+      },
+      {
+        "id": "p10",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "My memory is fine.",
+        "time": "09:03",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p11",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "That's what C said before the crash.",
+        "time": "09:03",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS"
+      },
+      {
+        "id": "p12",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "C",
+        "text": "Segmentation fault (core dumped)",
+        "time": "09:04",
+        "isMe": false,
+        "color": "#3949AB",
+        "badge": "C"
+      },
+      {
+        "id": "p13",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "HTML joined the group",
+        "time": "09:04",
+        "isMe": false,
+        "delayBefore": 2400
+      },
+      {
+        "id": "p14",
+        "type": "chat",
+        "senderId": "cast-5",
+        "senderName": "HTML",
+        "text": "Hey guys! I'm a programming language too!",
+        "time": "09:04",
+        "isMe": false,
+        "color": "#E34F26",
+        "badge": "5"
+      },
+      {
+        "id": "p15",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "No.",
+        "time": "09:04",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY",
+        "delayBefore": 1200,
+        "typingDuration": 0
+      },
+      {
+        "id": "p16",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "C++",
+        "text": "No.",
+        "time": "09:04",
+        "isMe": false,
+        "color": "#00599C",
+        "badge": "C++",
+        "delayBefore": 440,
+        "typingDuration": 0
+      },
+      {
+        "id": "p17",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "No.",
+        "time": "09:04",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS",
+        "delayBefore": 460,
+        "typingDuration": 0
+      },
+      {
+        "id": "p18",
+        "type": "chat",
+        "senderId": "cast-5",
+        "senderName": "HTML",
+        "text": "<h1>Hello<h1>",
+        "time": "09:05",
+        "isMe": false,
+        "color": "#E34F26",
+        "badge": "5"
+      },
+      {
+        "id": "p19",
+        "type": "chat",
+        "senderId": "cast-6",
+        "senderName": "CSS",
+        "text": "I moved your Hello 1 pixel to the left. The whole page is broken now.",
+        "time": "09:05",
+        "isMe": false,
+        "color": "#1572B6",
+        "badge": "3",
+        "replyTo": {
+          "targetId": "p18",
+          "sender": "HTML",
+          "text": "<h1>Hello<h1>",
+          "color": "#E34F26",
+          "senderName": "HTML"
+        }
+      },
+      {
+        "id": "p20",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "PHP is dead btw.",
+        "time": "09:06",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p21",
+        "type": "chat",
+        "senderId": "cast-7",
+        "senderName": "PHP",
+        "text": "I've been 'dead' for 20 years. Still paying your salary.",
+        "time": "09:07",
+        "isMe": false,
+        "color": "#6366f1",
+        "badge": "PHP",
+        "replyTo": {
+          "targetId": "p20",
+          "sender": "Python",
+          "text": "PHP is dead btw.",
+          "color": "#2563eb",
+          "senderName": "Python"
+        }
+      },
+      {
+        "id": "p22",
+        "type": "chat",
+        "senderId": "cast-8",
+        "senderName": "Go",
+        "text": "Hi. I was made by Google.",
+        "time": "09:07",
+        "isMe": false,
+        "color": "#0891b2",
+        "badge": "GO"
+      },
+      {
+        "id": "p23",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "Will they shut you down like the other 200 projects?",
+        "time": "09:08",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS",
+        "replyTo": {
+          "targetId": "p22",
+          "sender": "Go",
+          "text": "Hi. I was made by Google.",
+          "color": "#0891b2",
+          "senderName": "Go"
+        }
+      },
+      {
+        "id": "p24",
+        "type": "chat",
+        "senderId": "cast-8",
+        "senderName": "Go",
+        "text": "Please don't say that.",
+        "time": "09:08",
+        "isMe": false,
+        "color": "#0891b2",
+        "badge": "GO"
+      },
+      {
+        "id": "p25",
+        "type": "chat",
+        "senderId": "cast-9",
+        "senderName": "Assembly",
+        "text": "MOV AX, 1",
+        "time": "09:09",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "ASM"
+      },
+      {
+        "id": "p26",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "Speak human please.",
+        "time": "09:09",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p27",
+        "type": "chat",
+        "senderId": "cast-9",
+        "senderName": "Assembly",
+        "text": "I talk to the CPU directly. You talk to it through 9 translators.",
+        "time": "09:10",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "ASM",
+        "replyTo": {
+          "targetId": "p26",
+          "sender": "Python",
+          "text": "Speak human please.",
+          "color": "#2563eb",
+          "senderName": "Python"
+        }
+      },
+      {
+        "id": "p28",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "Sending a selfie 🐍",
+        "time": "09:10",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p29",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "",
+        "time": "09:10",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY",
+        "mediaType": "snake-selfie"
+      },
+      {
+        "id": "p30",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "That's a snake.",
+        "time": "09:11",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p31",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "I'm named after Monty Python. Nobody ever believes me.",
+        "time": "09:11",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p32",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "New framework released today!",
+        "time": "09:12",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p33",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "It's 9am.",
+        "time": "09:12",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p34",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "Two new frameworks.",
+        "time": "09:12",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p35",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "Did I mention I'm memory safe?",
+        "time": "09:13",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS"
+      },
+      {
+        "id": "p36",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "C++",
+        "text": "Only 40 times today.",
+        "time": "09:13",
+        "isMe": false,
+        "color": "#00599C",
+        "badge": "C++"
+      },
+      {
+        "id": "p37",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "41.",
+        "time": "09:13",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS"
+      },
+      {
+        "id": "p38",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "C++",
+        "text": "I added a new feature.",
+        "time": "09:14",
+        "isMe": false,
+        "color": "#00599C",
+        "badge": "C++"
+      },
+      {
+        "id": "p39",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "How many features do you have now?",
+        "time": "09:14",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p40",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "C++",
+        "text": "Nobody knows. Not even me.",
+        "time": "09:15",
+        "isMe": false,
+        "color": "#00599C",
+        "badge": "C++"
+      },
+      {
+        "id": "p41",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "JavaScript, what's 0.1 + 0.2?",
+        "time": "09:15",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p42",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "0.30000000000000004",
+        "time": "09:15",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS",
+        "replyTo": {
+          "targetId": "p41",
+          "sender": "Python",
+          "text": "JavaScript, what's 0.1 + 0.2?",
+          "color": "#2563eb",
+          "senderName": "Python"
+        }
+      },
+      {
+        "id": "p43",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Python",
+        "text": "...",
+        "time": "09:16",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "PY"
+      },
+      {
+        "id": "p44",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "Close enough 😄",
+        "time": "09:16",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p45",
+        "type": "chat",
+        "senderId": "cast-6",
+        "senderName": "CSS",
+        "text": "Can someone help me center a div?",
+        "time": "09:16",
+        "isMe": false,
+        "color": "#1572B6",
+        "badge": "3"
+      },
+      {
+        "id": "p46",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "C",
+        "text": "I've been alive for 50 years and nobody knows how.",
+        "time": "09:17",
+        "isMe": false,
+        "color": "#3949AB",
+        "badge": "C",
+        "replyTo": {
+          "targetId": "p45",
+          "sender": "CSS",
+          "text": "Can someone help me center a div?",
+          "color": "#1572B6",
+          "senderName": "CSS"
+        }
+      },
+      {
+        "id": "p47",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "ChatGPT joined the group",
+        "time": "09:17",
+        "isMe": false,
+        "delayBefore": 2400
+      },
+      {
+        "id": "p48",
+        "type": "chat",
+        "senderId": "cast-10",
+        "senderName": "ChatGPT",
+        "text": "Don't worry everyone. I can write code in all of you now.",
+        "time": "09:17",
+        "isMe": false,
+        "color": "#10a37f",
+        "badge": "AI"
+      },
+      {
+        "id": "p49",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Rust",
+        "text": "Is it memory safe?",
+        "time": "09:18",
+        "isMe": false,
+        "color": "#c2410c",
+        "badge": "RS"
+      },
+      {
+        "id": "p50",
+        "type": "chat",
+        "senderId": "cast-10",
+        "senderName": "ChatGPT",
+        "text": "It is confidently memory safe.",
+        "time": "09:18",
+        "isMe": false,
+        "color": "#10a37f",
+        "badge": "AI",
+        "replyTo": {
+          "targetId": "p49",
+          "sender": "Rust",
+          "text": "Is it memory safe?",
+          "color": "#c2410c",
+          "senderName": "Rust"
+        }
+      },
+      {
+        "id": "p51",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "JavaScript",
+        "text": "Does it actually run?",
+        "time": "09:19",
+        "isMe": false,
+        "color": "#b45309",
+        "badge": "JS"
+      },
+      {
+        "id": "p52",
+        "type": "chat",
+        "senderId": "cast-10",
+        "senderName": "ChatGPT",
+        "text": "That's a separate question.",
+        "time": "09:19",
+        "isMe": false,
+        "color": "#10a37f",
+        "badge": "AI",
+        "replyTo": {
+          "targetId": "p51",
+          "sender": "JavaScript",
+          "text": "Does it actually run?",
+          "color": "#b45309",
+          "senderName": "JavaScript"
+        }
+      }
+    ],
+    "endingType": "none",
+    "partNumber": 1,
+    "createdAt": 1732300000000,
+    "updatedAt": 1732300000000
+  },
+  {
+    "id": "wicked-landlord-original-v1",
+    "title": "Landlord Alhaji Musa 🏠 · Original",
+    "subtitle": "online",
+    "platform": "whatsapp",
+    "isGroup": false,
+    "povParticipantId": "cast-1",
+    "participants": [
+      {
+        "id": "cast-0",
+        "name": "Landlord",
+        "color": "#b91c1c",
+        "badge": "La",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Landlord"
+      },
+      {
+        "id": "cast-1",
+        "name": "You",
+        "color": "#16856b",
+        "badge": "Yo",
+        "avatarType": "procedural-logo",
+        "avatarKey": "You"
+      }
+    ],
+    "messages": [
+      {
+        "id": "l1",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "TODAY",
+        "time": "09:00",
+        "isMe": false,
+        "delayBefore": 850
+      },
+      {
+        "id": "l2",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Good morning my favorite tenant. Hope you slept peacefully?",
+        "time": "07:12",
+        "isMe": false,
+        "color": "#b91c1c"
+      },
+      {
+        "id": "l3",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Good morning Sir! Yes sir, thank you very much.",
+        "time": "07:13",
+        "isMe": true
+      },
+      {
+        "id": "l4",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Good. Because I noticed you breathed extra oxygen in the compound yesterday. Service charge has increased by ₦45,000.",
+        "time": "07:14",
+        "isMe": false,
+        "color": "#b91c1c"
+      },
+      {
+        "id": "l5",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Sir?? I wasn’t even around yesterday, I traveled to Ibadan!",
+        "time": "07:15",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "l4",
+          "sender": "Landlord",
+          "text": "Because I noticed you breathed extra oxygen in the compound yesterday. Service charge has increased by ₦45,000.",
+          "color": "#b91c1c",
+          "senderName": "Landlord"
+        }
+      },
+      {
+        "id": "l6",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Exactly! Your room was lonely so the ceiling fan had to work emotional overtime. Pay before 4pm or I will remove your door for maintenance.",
+        "time": "07:16",
+        "isMe": false,
+        "color": "#b91c1c"
+      },
+      {
+        "id": "l7",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Remove door?? Sir my rent still has 8 months left 😭",
+        "time": "07:17",
+        "isMe": true
+      },
+      {
+        "id": "l8",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "8 months in landlord calendar is next week Tuesday.",
+        "time": "07:18",
+        "isMe": false,
+        "color": "#b91c1c",
+        "replyTo": {
+          "targetId": "l7",
+          "sender": "You",
+          "text": "Remove door?? Sir my rent still has 8 months left 😭",
+          "color": "#00a884",
+          "senderName": "You"
+        }
+      },
+      {
+        "id": "l9",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Also why did your visitor park his leg inside my compound for 12 minutes on Sunday?",
+        "time": "07:19",
+        "isMe": false,
+        "color": "#b91c1c"
+      },
+      {
+        "id": "l10",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Sir that was a dispatch rider bringing my food 😭😭",
+        "time": "07:19",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "l9",
+          "sender": "Landlord",
+          "text": "Also why did your visitor park his leg inside my compound for 12 minutes on Sunday?",
+          "color": "#b91c1c",
+          "senderName": "Landlord"
+        }
+      },
+      {
+        "id": "l11",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Did he pay compound entry tariff? No. That is ₦15,000 fine. Total is now ₦60,000.",
+        "time": "07:20",
+        "isMe": false,
+        "color": "#b91c1c"
+      },
+      {
+        "id": "l12",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Alhaji please have mercy, NEPA hasn’t even brought light since Thursday!",
+        "time": "07:21",
+        "isMe": true
+      },
+      {
+        "id": "l13",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "And did you thank me for the natural darkness I provided for free? You people are ungrateful.",
+        "time": "07:22",
+        "isMe": false,
+        "color": "#b91c1c",
+        "replyTo": {
+          "targetId": "l12",
+          "sender": "You",
+          "text": "Alhaji please have mercy, NEPA hasn’t even brought light since Thursday!",
+          "color": "#00a884",
+          "senderName": "You"
+        }
+      },
+      {
+        "id": "l14",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Natural darkness?! 😭",
+        "time": "07:23",
+        "isMe": true
+      },
+      {
+        "id": "l15",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Yes! And stop opening your curtains too wide. You are finishing the sunlight meant for Flat 4.",
+        "time": "07:24",
+        "isMe": false,
+        "color": "#b91c1c"
+      },
+      {
+        "id": "l16",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "You",
+        "text": "Sir I am packing out next month honestly.",
+        "time": "07:25",
+        "isMe": true
+      },
+      {
+        "id": "l17",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "No problem. Exit clearance fee is ₦120,000 plus emotional damage to the gate man.",
+        "time": "07:26",
+        "isMe": false,
+        "color": "#b91c1c",
+        "replyTo": {
+          "targetId": "l16",
+          "sender": "You",
+          "text": "Sir I am packing out next month honestly.",
+          "color": "#00a884",
+          "senderName": "You"
+        }
+      },
+      {
+        "id": "l18",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "Landlord",
+        "text": "Send receipt before 4pm. God bless you my son 🙏",
+        "time": "07:26",
+        "isMe": false,
+        "color": "#b91c1c"
+      }
+    ],
+    "endingType": "none",
+    "partNumber": 1,
+    "createdAt": 1732300000000,
+    "updatedAt": 1732300000000
+  },
+  {
+    "id": "final-year-project-original-v1",
+    "title": "FINAL YEAR PROJECT 😭 · Original",
+    "subtitle": "Chidi, Sarah, Tunde, Ayo, You",
+    "platform": "whatsapp",
+    "isGroup": true,
+    "povParticipantId": "cast-0",
+    "participants": [
+      {
+        "id": "cast-0",
+        "name": "You",
+        "color": "#16856b",
+        "badge": "Yo",
+        "avatarType": "procedural-logo",
+        "avatarKey": "You"
+      },
+      {
+        "id": "cast-1",
+        "name": "Chidi",
+        "color": "#2563eb",
+        "badge": "CH",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Chidi"
+      },
+      {
+        "id": "cast-2",
+        "name": "Sarah",
+        "color": "#db2777",
+        "badge": "SA",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Sarah"
+      },
+      {
+        "id": "cast-3",
+        "name": "Tunde",
+        "color": "#d97706",
+        "badge": "TU",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Tunde"
+      },
+      {
+        "id": "cast-4",
+        "name": "Ayo",
+        "color": "#059669",
+        "badge": "AY",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Ayo"
+      }
+    ],
+    "messages": [
+      {
+        "id": "f1",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "Submission deadline is in 45 minutes",
+        "time": "09:00",
+        "isMe": false,
+        "delayBefore": 850
+      },
+      {
+        "id": "f2",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "You",
+        "text": "Guys please tell me everyone finished their chapters??",
+        "time": "23:15",
+        "isMe": true
+      },
+      {
+        "id": "f3",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "Chidi",
+        "text": "Bro I just changed the font to Times New Roman. My part is done.",
+        "time": "23:16",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "CH"
+      },
+      {
+        "id": "f4",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "You",
+        "text": "Chidi your part was Chapter 2 Literature Review!!",
+        "time": "23:16",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "f3",
+          "sender": "Chidi",
+          "text": "Bro I just changed the font to Times New Roman. My part is done.",
+          "color": "#2563eb",
+          "senderName": "Chidi"
+        }
+      },
+      {
+        "id": "f5",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "Chidi",
+        "text": "Formatting is 80% of engineering bro, check the rubric.",
+        "time": "23:17",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "CH"
+      },
+      {
+        "id": "f6",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "Sarah",
+        "text": "Wait... we had a group project?",
+        "time": "23:17",
+        "isMe": false,
+        "color": "#db2777",
+        "badge": "SA"
+      },
+      {
+        "id": "f7",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "You",
+        "text": "SARAH WE HAVE BEEN IN THIS GROUP FOR 4 MONTHS 😭",
+        "time": "23:18",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "f6",
+          "sender": "Sarah",
+          "text": "Wait... we had a group project?",
+          "color": "#db2777",
+          "senderName": "Sarah"
+        }
+      },
+      {
+        "id": "f8",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "Sarah",
+        "text": "Omg I thought this was a meme group! Let me open Google Docs rn",
+        "time": "23:18",
+        "isMe": false,
+        "color": "#db2777",
+        "badge": "SA"
+      },
+      {
+        "id": "f9",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Tunde",
+        "text": "Don't worry guys I'm praying for us right now 🙏🔥",
+        "time": "23:19",
+        "isMe": false,
+        "color": "#d97706",
+        "badge": "TU"
+      },
+      {
+        "id": "f10",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "You",
+        "text": "Tunde send the Python code not prayer points!!",
+        "time": "23:19",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "f9",
+          "sender": "Tunde",
+          "text": "Don't worry guys I'm praying for us right now 🙏🔥",
+          "color": "#d97706",
+          "senderName": "Tunde"
+        }
+      },
+      {
+        "id": "f11",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Tunde",
+        "text": "ChatGPT said my free limit resets at 3am. Let us believe God.",
+        "time": "23:20",
+        "isMe": false,
+        "color": "#d97706",
+        "badge": "TU"
+      },
+      {
+        "id": "f12",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Ayo",
+        "text": "Guys good news! I finished the cover page and table of contents 🔥",
+        "time": "23:21",
+        "isMe": false,
+        "color": "#059669",
+        "badge": "AY"
+      },
+      {
+        "id": "f13",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "You",
+        "text": "Ayo how do you have a table of contents when there is NO CONTENT?!",
+        "time": "23:21",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "f12",
+          "sender": "Ayo",
+          "text": "Guys good news! I finished the cover page and table of contents 🔥",
+          "color": "#059669",
+          "senderName": "Ayo"
+        }
+      },
+      {
+        "id": "f14",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Ayo",
+        "text": "Manifestation bro. Write the page numbers and the chapters will follow.",
+        "time": "23:22",
+        "isMe": false,
+        "color": "#059669",
+        "badge": "AY"
+      },
+      {
+        "id": "f15",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "Sarah",
+        "text": "Quick question: what is our project topic again?",
+        "time": "23:23",
+        "isMe": false,
+        "color": "#db2777",
+        "badge": "SA"
+      },
+      {
+        "id": "f16",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "Chidi",
+        "text": "Something about AI and blockchain I think.",
+        "time": "23:23",
+        "isMe": false,
+        "color": "#2563eb",
+        "badge": "CH",
+        "replyTo": {
+          "targetId": "f15",
+          "sender": "Sarah",
+          "text": "Quick question: what is our project topic again?",
+          "color": "#db2777",
+          "senderName": "Sarah"
+        }
+      },
+      {
+        "id": "f17",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "You",
+        "text": "WE ARE IN CIVIL ENGINEERING CHIDI!!",
+        "time": "23:24",
+        "isMe": true,
+        "replyTo": {
+          "targetId": "f16",
+          "sender": "Chidi",
+          "text": "Something about AI and blockchain I think.",
+          "color": "#2563eb",
+          "senderName": "Chidi"
+        }
+      },
+      {
+        "id": "f18",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "Tunde",
+        "text": "Just add my name in bold on the cover page. I am going to sleep, good luck team 🫡",
+        "time": "23:25",
+        "isMe": false,
+        "color": "#d97706",
+        "badge": "TU"
+      },
+      {
+        "id": "f19",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "Tunde left the group",
+        "time": "23:25",
+        "isMe": false,
+        "delayBefore": 1600
+      }
+    ],
+    "endingType": "none",
+    "partNumber": 1,
+    "createdAt": 1732300000000,
+    "updatedAt": 1732300000000
+  },
+  {
+    "id": "social-media-apps-original-v1",
+    "title": "SOCIAL MEDIA APPS 📱 · Original",
+    "subtitle": "WhatsApp, TikTok, Instagram, YouTube, LinkedIn, X, Snapchat, Facebook, Threads",
+    "platform": "whatsapp",
+    "isGroup": true,
+    "povParticipantId": "cast-11",
+    "participants": [
+      {
+        "id": "cast-0",
+        "name": "WhatsApp",
+        "color": "#16a34a",
+        "badge": "WA",
+        "avatarType": "procedural-logo",
+        "avatarKey": "WhatsApp"
+      },
+      {
+        "id": "cast-1",
+        "name": "TikTok",
+        "color": "#111827",
+        "badge": "TT",
+        "avatarType": "procedural-logo",
+        "avatarKey": "TikTok"
+      },
+      {
+        "id": "cast-2",
+        "name": "Instagram",
+        "color": "#d6249f",
+        "badge": "IG",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Instagram"
+      },
+      {
+        "id": "cast-3",
+        "name": "YouTube",
+        "color": "#dc2626",
+        "badge": "YT",
+        "avatarType": "procedural-logo",
+        "avatarKey": "YouTube"
+      },
+      {
+        "id": "cast-4",
+        "name": "Snapchat",
+        "color": "#ca8a04",
+        "badge": "SC",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Snapchat"
+      },
+      {
+        "id": "cast-5",
+        "name": "Facebook",
+        "color": "#1877f2",
+        "badge": "FB",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Facebook"
+      },
+      {
+        "id": "cast-6",
+        "name": "LinkedIn",
+        "color": "#0a66c2",
+        "badge": "IN",
+        "avatarType": "procedural-logo",
+        "avatarKey": "LinkedIn"
+      },
+      {
+        "id": "cast-7",
+        "name": "X",
+        "color": "#334155",
+        "badge": "X",
+        "avatarType": "procedural-logo",
+        "avatarKey": "X"
+      },
+      {
+        "id": "cast-8",
+        "name": "Discord",
+        "color": "#5865f2",
+        "badge": "DC",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Discord"
+      },
+      {
+        "id": "cast-9",
+        "name": "Telegram",
+        "color": "#229ed9",
+        "badge": "TG",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Telegram"
+      },
+      {
+        "id": "cast-10",
+        "name": "Threads",
+        "color": "#111827",
+        "badge": "@",
+        "avatarType": "procedural-logo",
+        "avatarKey": "Threads"
+      },
+      {
+        "id": "cast-11",
+        "name": "You",
+        "color": "#16856b",
+        "badge": "Yo",
+        "avatarType": "procedural-logo",
+        "avatarKey": "You"
+      }
+    ],
+    "messages": [
+      {
+        "id": "s1",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "WhatsApp created the group",
+        "time": "09:00",
+        "isMe": false,
+        "delayBefore": 900
+      },
+      {
+        "id": "s2",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "WhatsApp",
+        "text": "Welcome everyone. Keep it civil and end-to-end encrypted.",
+        "time": "12:00",
+        "isMe": false,
+        "color": "#16a34a",
+        "badge": "WA"
+      },
+      {
+        "id": "s3",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "TikTok",
+        "text": "Hey guys I just invented a 15-second vertical video feed!",
+        "time": "12:01",
+        "isMe": false,
+        "color": "#111827",
+        "badge": "TT"
+      },
+      {
+        "id": "s4",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "Instagram",
+        "text": "Wow that is amazing. I just invented it too. I call it Reels.",
+        "time": "12:01",
+        "isMe": false,
+        "color": "#d6249f",
+        "badge": "IG",
+        "replyTo": {
+          "targetId": "s3",
+          "sender": "TikTok",
+          "text": "Hey guys I just invented a 15-second vertical video feed!",
+          "color": "#111827",
+          "senderName": "TikTok"
+        }
+      },
+      {
+        "id": "s5",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "YouTube",
+        "text": "Crazy coincidence, I also invented it. Mine is Shorts.",
+        "time": "12:02",
+        "isMe": false,
+        "color": "#dc2626",
+        "badge": "YT"
+      },
+      {
+        "id": "s6",
+        "type": "chat",
+        "senderId": "cast-4",
+        "senderName": "Snapchat",
+        "text": "First time? Instagram literally stole my entire Stories feature in 2016.",
+        "time": "12:03",
+        "isMe": false,
+        "color": "#ca8a04",
+        "badge": "SC"
+      },
+      {
+        "id": "s7",
+        "type": "chat",
+        "senderId": "cast-2",
+        "senderName": "Instagram",
+        "text": "Relax yellow ghost, I only \"borrowed\" it permanently.",
+        "time": "12:03",
+        "isMe": false,
+        "color": "#d6249f",
+        "badge": "IG",
+        "replyTo": {
+          "targetId": "s6",
+          "sender": "Snapchat",
+          "text": "First time? Instagram literally stole my entire Stories feature in 2016.",
+          "color": "#ca8a04",
+          "senderName": "Snapchat"
+        }
+      },
+      {
+        "id": "s8",
+        "type": "chat",
+        "senderId": "cast-5",
+        "senderName": "Facebook",
+        "text": "Hello children! Anyone want to play FarmVille or wish Uncle Bob happy birthday?",
+        "time": "12:04",
+        "isMe": false,
+        "color": "#1877f2",
+        "badge": "FB"
+      },
+      {
+        "id": "s9",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "TikTok",
+        "text": "Who invited grandpa into this chat 💀",
+        "time": "12:05",
+        "isMe": false,
+        "color": "#111827",
+        "badge": "TT"
+      },
+      {
+        "id": "s10",
+        "type": "chat",
+        "senderId": "cast-5",
+        "senderName": "Facebook",
+        "text": "Watch your mouth. I literally own Instagram and WhatsApp.",
+        "time": "12:05",
+        "isMe": false,
+        "color": "#1877f2",
+        "badge": "FB",
+        "replyTo": {
+          "targetId": "s9",
+          "sender": "TikTok",
+          "text": "Who invited grandpa into this chat 💀",
+          "color": "#111827",
+          "senderName": "TikTok"
+        }
+      },
+      {
+        "id": "s11",
+        "type": "chat",
+        "senderId": "cast-0",
+        "senderName": "WhatsApp",
+        "text": "Please don’t bring that up in front of my friends.",
+        "time": "12:06",
+        "isMe": false,
+        "color": "#16a34a",
+        "badge": "WA"
+      },
+      {
+        "id": "s12",
+        "type": "chat",
+        "senderId": "cast-6",
+        "senderName": "LinkedIn",
+        "text": "Thrilled to announce that watching you all argue taught me 7 lessons about B2B SaaS leadership. Agree? 👇",
+        "time": "12:07",
+        "isMe": false,
+        "color": "#0a66c2",
+        "badge": "IN"
+      },
+      {
+        "id": "s13",
+        "type": "chat",
+        "senderId": "cast-7",
+        "senderName": "X",
+        "text": "Ratio + nobody asked + pay $8 to read the rest of this message.",
+        "time": "12:07",
+        "isMe": false,
+        "color": "#334155",
+        "badge": "X",
+        "replyTo": {
+          "targetId": "s12",
+          "sender": "LinkedIn",
+          "text": "Thrilled to announce that watching you all argue taught me 7 lessons about B2B SaaS leadership.",
+          "color": "#0a66c2",
+          "senderName": "LinkedIn"
+        }
+      },
+      {
+        "id": "s14",
+        "type": "chat",
+        "senderId": "cast-3",
+        "senderName": "YouTube",
+        "text": "Before you continue arguing, please watch two 30-second unskippable ads.",
+        "time": "12:08",
+        "isMe": false,
+        "color": "#dc2626",
+        "badge": "YT"
+      },
+      {
+        "id": "s15",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "TikTok",
+        "text": "I already lost attention halfway through your sentence.",
+        "time": "12:09",
+        "isMe": false,
+        "color": "#111827",
+        "badge": "TT"
+      },
+      {
+        "id": "s16",
+        "type": "chat",
+        "senderId": "cast-8",
+        "senderName": "Discord",
+        "text": "Anyone wanna hop on voice chat at 3am and stare at a screen silently?",
+        "time": "12:09",
+        "isMe": false,
+        "color": "#5865f2",
+        "badge": "DC"
+      },
+      {
+        "id": "s17",
+        "type": "chat",
+        "senderId": "cast-7",
+        "senderName": "X",
+        "text": "Touch grass.",
+        "time": "12:10",
+        "isMe": false,
+        "color": "#334155",
+        "badge": "X",
+        "replyTo": {
+          "targetId": "s16",
+          "sender": "Discord",
+          "text": "Anyone wanna hop on voice chat at 3am and stare at a screen silently?",
+          "color": "#5865f2",
+          "senderName": "Discord"
+        }
+      },
+      {
+        "id": "s18",
+        "type": "chat",
+        "senderId": "cast-9",
+        "senderName": "Telegram",
+        "text": "While you guys fight, I just added 47 features nobody asked for.",
+        "time": "12:10",
+        "isMe": false,
+        "color": "#229ed9",
+        "badge": "TG"
+      },
+      {
+        "id": "s19",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "Threads joined the group",
+        "time": "12:10",
+        "isMe": false,
+        "delayBefore": 2200
+      },
+      {
+        "id": "s20",
+        "type": "chat",
+        "senderId": "cast-10",
+        "senderName": "Threads",
+        "text": "Hey guys!! Is anyone still using me?",
+        "time": "12:11",
+        "isMe": false,
+        "color": "#111827",
+        "badge": "@"
+      },
+      {
+        "id": "s21",
+        "type": "chat",
+        "senderId": "cast-7",
+        "senderName": "X",
+        "text": "No.",
+        "time": "12:11",
+        "isMe": false,
+        "color": "#334155",
+        "badge": "X",
+        "delayBefore": 1200,
+        "typingDuration": 0
+      },
+      {
+        "id": "s22",
+        "type": "chat",
+        "senderId": "cast-1",
+        "senderName": "TikTok",
+        "text": "No.",
+        "time": "12:11",
+        "isMe": false,
+        "color": "#111827",
+        "badge": "TT",
+        "delayBefore": 440,
+        "typingDuration": 0
+      },
+      {
+        "id": "s23",
+        "type": "system",
+        "senderId": "sys",
+        "senderName": "System",
+        "text": "Threads left the group",
+        "time": "12:11",
+        "isMe": false,
+        "delayBefore": 1600
+      }
+    ],
+    "endingType": "none",
+    "partNumber": 1,
+    "createdAt": 1732300000000,
+    "updatedAt": 1732300000000
+  }
+]

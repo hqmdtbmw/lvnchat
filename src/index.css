@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-whatsapp: "Segoe UI", "Helvetica Neue", Helvetica, "Lucida Grande", Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+body {
+  font-family: var(--font-whatsapp);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Authentic WhatsApp pop-in animation */
+@keyframes waMsgPop {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.wa-pop-in {
+  animation: waMsgPop 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Typing dot animation */
+@keyframes waTypingDot {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.wa-dot {
+  animation: waTypingDot 1.15s infinite ease-in-out;
+}
+
+/* Quoted reply jump highlight pulse */
+@keyframes waJumpHighlight {
+  0% {
+    background-color: rgba(0, 168, 132, 0.28);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.wa-jump-pulse {
+  animation: waJumpHighlight 1.4s ease-out;
+}
+@custom-variant dark (&:where(.dark, .dark *));

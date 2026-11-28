@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="420" viewBox="0 0 512 420">
+  <defs>
+    <path id="ticket" d="M9 17h46v8a7 7 0 0 0 0 14v8H9v-8a7 7 0 0 0 0-14z M36 17v5m0 5v5m0 5v5m0 5v.1 M17 27h12m-12 8h9"/>
+    <path id="reel" d="M47 26a18 18 0 1 1-36 0 18 18 0 0 1 36 0Zm-18 0h.1m-3-10a4 4 0 1 0 8 0 4 4 0 1 0-8 0ZM18 29a4 4 0 1 0 8 0 4 4 0 1 0-8 0Zm15 5a4 4 0 1 0 8 0 4 4 0 1 0-8 0Zm9 6 6 9 9 1"/>
+    <path id="camera" d="M7 23h12l5-7h13l5 7h15v28H7z M12 28h7m30 0h4 M42 37a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-5 0a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z"/>
+    <path id="pencils" d="M10 49 37 13l8 6-27 36-10 2zm22-29 8 6m-29 22 7 6 M30 49 53 24l6 6-23 25-8 2z m18-20 6 6"/>
+    <path id="dice" d="M16 15 40 9l15 15v24l-24 8-15-15z m0 0 15 15 24-6m-24 6v26 M23 23h.1m11-5h.1m9 17h.1m1 9h.1m-23-8h.1"/>
+    <path id="cassette" d="M6 16h52v34H6z M12 21h40v15H12z M23 28a4 4 0 1 0-8 0 4 4 0 1 0 8 0Zm26 0a4 4 0 1 0-8 0 4 4 0 1 0 8 0ZM19 50l5-9h16l5 9m-19-5h12"/>
+    <path id="cup" d="M14 20h34l-4 34H18z M11 20v-6h40v6z M22 14l3-5h12l3 5 M16 30h30m-28 14h27 M31 34q7 3 0 7-7-4 0-7Z"/>
+    <path id="lock" d="M18 26v-8a14 14 0 0 1 28 0v8 M24 26v-7a8 8 0 0 1 16 0v7 M12 26h40v29H12z M35 37a3 3 0 1 0-6 0 3 3 0 0 0 2 3v7h2v-7a3 3 0 0 0 2-3Z"/>
+    <path id="plant" d="M19 41h27l-6 15H24z M32 40c2-15-3-24-9-26q-9-3-11-8 0 22 20 23zm0 0c1-12 7-19 19-19-1 7-9 14-18 13m-13 14h24"/>
+    <path id="recorder" d="M11 16h42v34H11z M16 21h32v15H16z M20 29h3l3-4 4 7 4-7 3 4h6m-22 14h.1m6 0h.1m8 0h9 M53 21h5v9"/>
+    <path id="boat" d="M7 41h50l-9 12H18z M20 41V27l12-9 12 9v14 M32 18V8l12 5-12 5 M14 58l6 2 7-2 6 2 7-2 7 2 5-2"/>
+    <path id="headphones" d="M12 33v-5a20 20 0 0 1 40 0v5 M17 29v-2a15 15 0 0 1 30 0v2 M10 33h10v15H10a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4Zm44 0H44v15h10a4 4 0 0 0 4-4v-7a4 4 0 0 0-4-4ZM50 48q-5 10-18 9"/>
+    <path id="book" d="M30 19Q18 12 6 16v32q12-4 24 3 12-7 24-3V16q-12-4-24 3v32 M11 25q7-2 14 2m-14 6q7-2 14 2m10-8q7-4 14-2m-14 10q7-4 14-2"/>
+    <path id="key" d="M24 32a14 14 0 1 1 10-10l25-1v8h-6v7h-8v-7H33z M23 19a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z"/>
+    <path id="lamp" d="M22 15h21l11 22H10z M31 37v15m-10 4h23m-4-19v7m0 3h.1 M16 30q16 3 32 0"/>
+    <path id="envelope" d="M7 17h50v32H7z M8 18l24 19 24-19M8 48l15-17m33 17L41 31"/>
+    <path id="mic" d="M23 16a9 9 0 0 1 18 0v15a9 9 0 0 1-18 0zm-6 10v5a15 15 0 0 0 30 0v-5 M32 46v9m-9 0h18m-16-35h6m-6 6h6"/>
+    <path id="postcard" d="M9 15h46v34H9z M15 21h20v21H15z M15 41l7-8 5 5 5-4 3 3 M27 27h.1m13 0h9m-9 6h9m-9 6h6"/>
+    <path id="umbrellas" d="M10 33c0-13 11-22 22-22s22 9 22 22q-6-5-11 0-6-5-11 0-6-5-11 0-6-5-11 0Zm11 0q0-14 11-22 11 8 11 22m-11 0v17q0 8 8 4m-8-43V6"/>
+    <path id="spool" d="M13 15h38v7H13z m5 7h28v22H18z M13 44h38v7H13z M19 27l26-4m-26 10 26-4m-26 10 26-4m-26 10 26-4m5 2q8 0 8 9"/>
+    <path id="chart" d="M10 12h42v40H10z M18 43V23m0 20h26m-23-7 7-6 7 2 8-8m-6 0h6v6"/>
+    <path id="clapper" d="M9 25h46v27H9z M7 15l44-10 4 10-44 10zm7-1 7 8m3-10 7 7m4-10 7 8 M16 33h31m-31 9h20"/>
+    <path id="brush" d="M17 36 42 11q6-7 10-3t-3 10L27 42z M17 36q-12-4-13 17 10-1 14-4t9-7 M20 34l10 8"/>
+    <path id="lantern" d="M21 22h22l5 29H16z M25 22v-5h14v5m-12-5v-5q0-5 5-5t5 5v5 M22 43h20m-17-13h14l3 13H22zm-4 21h22m-18 5h14"/>
+    <path id="glasses" d="M7 28l4 16q1 6 12 5 6-1 8-13h2q2 12 8 13 11 1 12-5l4-16z M10 35l3-5m28 9 6-8 M7 28l7-13m43 13-7-13"/>
+    <path id="plane" d="M6 27 57 10 45 52 32 37 21 45l3-14zm18 4 33-21-25 27m-11 8 2-11 M10 47l6 7m-4-17-7 3"/>
+    <path id="clock" d="M49 31a17 17 0 1 1-34 0 17 17 0 0 1 34 0Zm-17 0V20m0 11 8 4m-8-20v-5m-5 0h10 M18 17l-5-5m33 5 5-5"/>
+    <path id="sneaker" d="M7 44v-9l11-2 8-16 9 3 4 12 13 4 7 8v9H7z M7 46h52m-34-26 10 2m-11 5 13 3m-15 4 16 4"/>
+    <path id="paw" d="M21 41q3-9 11-9t11 9q6 14-11 8-17 6-11-8ZM15 23q5-6 10 2t-2 9q-7 1-8-11Zm15-5q0-8 6-7t7 9q-1 9-8 7-5-1-5-9Zm16 7q4-6 9-1t-2 11q-8 4-7-10Zm-37 9q-4 0-3 6t7 6q5-3 1-8Z"/>
+    <path id="wave" d="M7 30h5l4-10 6 23 7-31 7 38 7-30 5 17 5-7h4 M10 16h.1m44 30h.1"/>
+    <path id="pawn" d="M39 14a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM24 22h16v7H24z m4 7-7 16h22l-7-16zm-11 16h30l5 10H12Z M22 50h20"/>
+    <path id="folders" d="M7 20h19l6 6h25v25H7zm0 0v-6h16l6 6h24v6m-40 8h18m-18 7h12"/>
+    <path id="signal" d="M13 34q19-17 38 0m-32 5q13-12 26 0m-20 5q7-6 14 0m-7 5h.1 M9 28q23-22 46 0"/>
+    <path id="vinyl" d="M54 32a22 22 0 1 1-44 0 22 22 0 0 1 44 0ZM39 32a7 7 0 1 1-14 0 7 7 0 0 1 14 0zm-7 0h.1m-14-5q3-10 13-11m16 20q-3 9-13 11"/>
+    <path id="compass" d="M52 32a20 20 0 1 1-40 0 20 20 0 0 1 40 0Zm-12-9-5 12-11 6 5-12Z M32 15v4m0 26v4m-17-17h4m26 0h4"/>
+    <path id="chat" d="M14 16h36a6 6 0 0 1 6 6v19a6 6 0 0 1-6 6H30l-11 9v-9h-5a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6Zm5 13h13m-13 7h23"/>
+    <path id="wink" d="M-4 1q4-5 8 0m-6 3q2 2 4 0"/>
+    <path id="star" d="M0-6Q1-1 6 0 1 1 0 6-1 1-6 0-1-1 0-6Z"/>
+    <path id="dot" d="M2 0a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
+    <path id="dash" d="M-3-2l6 4m-2-5 4 2"/>
+    <path id="diamond" d="M0-4 4 0 0 4-4 0Z"/>
+  </defs>
+  <g stroke="#fff" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#ticket" transform="translate(24 34) rotate(29) scale(0.99) translate(-32 -32)"/>
+    <use href="#ticket" transform="translate(24 454) rotate(29) scale(0.99) translate(-32 -32)"/>
+    <use href="#ticket" transform="translate(536 34) rotate(29) scale(0.99) translate(-32 -32)"/>
+    <use href="#ticket" transform="translate(536 454) rotate(29) scale(0.99) translate(-32 -32)"/>
+    <use href="#camera" transform="translate(96 24) rotate(0) scale(0.64) translate(-32 -32)"/>
+    <use href="#camera" transform="translate(96 444) rotate(0) scale(0.64) translate(-32 -32)"/>
+    <use href="#headphones" transform="translate(157 25) rotate(26) scale(1.12) translate(-32 -32)"/>
+    <use href="#headphones" transform="translate(157 445) rotate(26) scale(1.12) translate(-32 -32)"/>
+    <use href="#postcard" transform="translate(225 26) rotate(-22) scale(0.91) translate(-32 -32)"/>
+    <use href="#postcard" transform="translate(225 446) rotate(-22) scale(0.91) translate(-32 -32)"/>
+    <use href="#lamp" transform="translate(284 28) rotate(29) scale(0.76) translate(-32 -32)"/>
+    <use href="#lamp" transform="translate(284 448) rotate(29) scale(0.76) translate(-32 -32)"/>
+    <use href="#plant" transform="translate(350 25) rotate(1) scale(0.66) translate(-32 -32)"/>
+    <use href="#plant" transform="translate(350 445) rotate(1) scale(0.66) translate(-32 -32)"/>
+    <use href="#chart" transform="translate(405 24) rotate(8) scale(0.92) translate(-32 -32)"/>
+    <use href="#chart" transform="translate(405 444) rotate(8) scale(0.92) translate(-32 -32)"/>
+    <use href="#cassette" transform="translate(473 27) rotate(-17) scale(0.71) translate(-32 -32)"/>
+    <use href="#cassette" transform="translate(473 447) rotate(-17) scale(0.71) translate(-32 -32)"/>
+    <use href="#spool" transform="translate(51 83) rotate(-10) scale(0.88) translate(-32 -32)"/>
+    <use href="#cup" transform="translate(102 94) rotate(-1) scale(1.08) translate(-32 -32)"/>
+    <use href="#folders" transform="translate(173 83) rotate(4) scale(0.9) translate(-32 -32)"/>
+    <use href="#recorder" transform="translate(231 91) rotate(-9) scale(0.91) translate(-32 -32)"/>
+    <use href="#pencils" transform="translate(296 91) rotate(-5) scale(0.7) translate(-32 -32)"/>
+    <use href="#clock" transform="translate(365 93) rotate(-6) scale(0.93) translate(-32 -32)"/>
+    <use href="#clapper" transform="translate(422 92) rotate(-20) scale(0.97) translate(-32 -32)"/>
+    <use href="#boat" transform="translate(497 86) rotate(-15) scale(1.13) translate(-32 -32)"/>
+    <use href="#boat" transform="translate(-15 86) rotate(-15) scale(1.13) translate(-32 -32)"/>
+    <use href="#mic" transform="translate(31 148) rotate(-31) scale(1.1) translate(-32 -32)"/>
+    <use href="#mic" transform="translate(543 148) rotate(-31) scale(1.1) translate(-32 -32)"/>
+    <use href="#lantern" transform="translate(92 146) rotate(-20) scale(0.93) translate(-32 -32)"/>
+    <use href="#envelope" transform="translate(159 150) rotate(-3) scale(1) translate(-32 -32)"/>
+    <use href="#signal" transform="translate(216 143) rotate(28) scale(0.83) translate(-32 -32)"/>
+    <use href="#wave" transform="translate(281 148) rotate(-15) scale(0.75) translate(-32 -32)"/>
+    <use href="#book" transform="translate(353 146) rotate(-17) scale(0.81) translate(-32 -32)"/>
+    <use href="#glasses" transform="translate(414 151) rotate(-19) scale(0.65) translate(-32 -32)"/>
+    <use href="#sneaker" transform="translate(474 148) rotate(-31) scale(0.75) translate(-32 -32)"/>
+    <use href="#lock" transform="translate(48 205) rotate(32) scale(0.68) translate(-32 -32)"/>
+    <use href="#dice" transform="translate(112 202) rotate(30) scale(0.74) translate(-32 -32)"/>
+    <use href="#key" transform="translate(176 212) rotate(30) scale(0.87) translate(-32 -32)"/>
+    <use href="#pawn" transform="translate(232 206) rotate(7) scale(0.76) translate(-32 -32)"/>
+    <use href="#brush" transform="translate(303 208) rotate(-8) scale(1.09) translate(-32 -32)"/>
+    <use href="#reel" transform="translate(364 204) rotate(-9) scale(0.77) translate(-32 -32)"/>
+    <use href="#plane" transform="translate(427 210) rotate(-17) scale(0.69) translate(-32 -32)"/>
+    <use href="#umbrellas" transform="translate(490 203) rotate(6) scale(0.77) translate(-32 -32)"/>
+    <use href="#umbrellas" transform="translate(-22 203) rotate(6) scale(0.77) translate(-32 -32)"/>
+    <use href="#vinyl" transform="translate(31 267) rotate(4) scale(0.7) translate(-32 -32)"/>
+    <use href="#vinyl" transform="translate(543 267) rotate(4) scale(0.7) translate(-32 -32)"/>
+    <use href="#paw" transform="translate(88 271) rotate(11) scale(0.66) translate(-32 -32)"/>
+    <use href="#plant" transform="translate(155 271) rotate(-10) scale(0.71) translate(-32 -32)"/>
+    <use href="#cassette" transform="translate(215 265) rotate(-11) scale(0.64) translate(-32 -32)"/>
+    <use href="#camera" transform="translate(288 267) rotate(-28) scale(0.83) translate(-32 -32)"/>
+    <use href="#postcard" transform="translate(341 272) rotate(19) scale(0.88) translate(-32 -32)"/>
+    <use href="#cup" transform="translate(418 270) rotate(17) scale(1) translate(-32 -32)"/>
+    <use href="#plane" transform="translate(476 269) rotate(-19) scale(0.64) translate(-32 -32)"/>
+    <use href="#dice" transform="translate(43 329) rotate(2) scale(0.64) translate(-32 -32)"/>
+    <use href="#brush" transform="translate(110 327) rotate(29) scale(0.93) translate(-32 -32)"/>
+    <use href="#pencils" transform="translate(165 333) rotate(20) scale(0.93) translate(-32 -32)"/>
+    <use href="#recorder" transform="translate(232 332) rotate(-23) scale(0.78) translate(-32 -32)"/>
+    <use href="#folders" transform="translate(293 327) rotate(-28) scale(0.63) translate(-32 -32)"/>
+    <use href="#lamp" transform="translate(366 333) rotate(-22) scale(0.79) translate(-32 -32)"/>
+    <use href="#wave" transform="translate(428 323) rotate(-23) scale(0.7) translate(-32 -32)"/>
+    <use href="#mic" transform="translate(491 323) rotate(-17) scale(0.74) translate(-32 -32)"/>
+    <use href="#mic" transform="translate(-21 323) rotate(-17) scale(0.74) translate(-32 -32)"/>
+    <use href="#lock" transform="translate(23 384) rotate(-30) scale(1.02) translate(-32 -32)"/>
+    <use href="#lock" transform="translate(535 384) rotate(-30) scale(1.02) translate(-32 -32)"/>
+    <use href="#compass" transform="translate(91 391) rotate(31) scale(0.86) translate(-32 -32)"/>
+    <use href="#compass" transform="translate(91 -29) rotate(31) scale(0.86) translate(-32 -32)"/>
+    <use href="#boat" transform="translate(161 393) rotate(-7) scale(0.66) translate(-32 -32)"/>
+    <use href="#boat" transform="translate(161 -27) rotate(-7) scale(0.66) translate(-32 -32)"/>
+    <use href="#ticket" transform="translate(223 391) rotate(-17) scale(0.81) translate(-32 -32)"/>
+    <use href="#ticket" transform="translate(223 -29) rotate(-17) scale(0.81) translate(-32 -32)"/>
+    <use href="#pawn" transform="translate(282 390) rotate(-2) scale(1.12) translate(-32 -32)"/>
+    <use href="#pawn" transform="translate(282 -30) rotate(-2) scale(1.12) translate(-32 -32)"/>
+    <use href="#key" transform="translate(342 393) rotate(19) scale(0.77) translate(-32 -32)"/>
+    <use href="#key" transform="translate(342 -27) rotate(19) scale(0.77) translate(-32 -32)"/>
+    <use href="#spool" transform="translate(409 387) rotate(10) scale(0.71) translate(-32 -32)"/>
+    <use href="#spool" transform="translate(409 -33) rotate(10) scale(0.71) translate(-32 -32)"/>
+    <use href="#sneaker" transform="translate(469 386) rotate(-20) scale(0.75) translate(-32 -32)"/>
+    <use href="#sneaker" transform="translate(469 -34) rotate(-20) scale(0.75) translate(-32 -32)"/>
+  </g>
+  <g stroke="#fff" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#dash" transform="translate(50 349) rotate(-50) scale(0.58)"/>
+    <use href="#star" transform="translate(377 233) rotate(-48) scale(0.89)"/>
+    <use href="#dot" transform="translate(71 179) rotate(30) scale(0.87)"/>
+    <use href="#dash" transform="translate(230 177) rotate(61) scale(1.04)"/>
+    <use href="#star" transform="translate(320 347) rotate(26) scale(0.90)"/>
+    <use href="#diamond" transform="translate(263 198) rotate(24) scale(1.15)"/>
+    <use href="#diamond" transform="translate(40 113) rotate(-50) scale(0.94)"/>
+    <use href="#star" transform="translate(399 112) rotate(40) scale(0.56)"/>
+    <use href="#dot" transform="translate(386 261) rotate(40) scale(0.59)"/>
+    <use href="#star" transform="translate(118 374) rotate(-51) scale(0.80)"/>
+    <use href="#diamond" transform="translate(343 108) rotate(-35) scale(0.56)"/>
+    <use href="#diamond" transform="translate(437 360) rotate(-24) scale(0.88)"/>
+    <use href="#wink" transform="translate(64 357) rotate(-25) scale(0.90)"/>
+    <use href="#diamond" transform="translate(168 307) rotate(62) scale(0.85)"/>
+    <use href="#dot" transform="translate(329 221) rotate(59) scale(1.01)"/>
+    <use href="#dash" transform="translate(64 228) rotate(-34) scale(0.93)"/>
+    <use href="#dot" transform="translate(129 274) rotate(42) scale(1.10)"/>
+    <use href="#dash" transform="translate(324 53) rotate(29) scale(1.11)"/>
+    <use href="#dash" transform="translate(415 173) rotate(-1) scale(1.13)"/>
+    <use href="#dot" transform="translate(282 115) rotate(42) scale(0.58)"/>
+    <use href="#dash" transform="translate(178 281) rotate(53) scale(0.81)"/>
+    <use href="#star" transform="translate(87 234) rotate(38) scale(0.77)"/>
+    <use href="#dash" transform="translate(362 376) rotate(-6) scale(0.70)"/>
+    <use href="#star" transform="translate(64 275) rotate(-51) scale(0.81)"/>
+    <use href="#wink" transform="translate(245 234) rotate(-58) scale(0.64)"/>
+    <use href="#wink" transform="translate(375 246) rotate(-29) scale(0.67)"/>
+    <use href="#dot" transform="translate(205 98) rotate(63) scale(0.57)"/>
+    <use href="#wink" transform="translate(394 300) rotate(-14) scale(0.85)"/>
+    <use href="#star" transform="translate(298 169) rotate(51) scale(0.99)"/>
+    <use href="#star" transform="translate(307 357) rotate(7) scale(0.67)"/>
+    <use href="#wink" transform="translate(251 257) rotate(-39) scale(0.99)"/>
+    <use href="#dot" transform="translate(257 289) rotate(-5) scale(0.80)"/>
+    <use href="#star" transform="translate(83 328) rotate(-29) scale(0.67)"/>
+    <use href="#dash" transform="translate(21 317) rotate(0) scale(0.71)"/>
+    <use href="#star" transform="translate(464 113) rotate(-39) scale(1.06)"/>
+    <use href="#dot" transform="translate(211 300) rotate(17) scale(0.70)"/>
+    <use href="#dot" transform="translate(458 86) rotate(-26) scale(0.95)"/>
+    <use href="#dot" transform="translate(52 121) rotate(2) scale(1.08)"/>
+    <use href="#wink" transform="translate(189 246) rotate(-60) scale(1.01)"/>
+    <use href="#diamond" transform="translate(7 299) rotate(-15) scale(1.10)"/>
+    <use href="#diamond" transform="translate(284 294) rotate(-37) scale(1.06)"/>
+    <use href="#dash" transform="translate(87 178) rotate(56) scale(0.80)"/>
+    <use href="#wink" transform="translate(375 309) rotate(-26) scale(1.05)"/>
+    <use href="#wink" transform="translate(386 73) rotate(-23) scale(0.64)"/>
+    <use href="#star" transform="translate(158 107) rotate(2) scale(0.84)"/>
+    <use href="#dash" transform="translate(380 8) rotate(-38) scale(0.85)"/>
+    <use href="#dash" transform="translate(454 162) rotate(-22) scale(0.59)"/>
+    <use href="#wink" transform="translate(367 402) rotate(56) scale(0.55)"/>
+    <use href="#dot" transform="translate(450 402) rotate(-32) scale(1.13)"/>
+    <use href="#diamond" transform="translate(258 235) rotate(41) scale(0.64)"/>
+    <use href="#wink" transform="translate(67 9) rotate(17) scale(1.15)"/>
+    <use href="#diamond" transform="translate(316 16) rotate(56) scale(0.97)"/>
+    <use href="#dash" transform="translate(441 141) rotate(32) scale(1.07)"/>
+    <use href="#dot" transform="translate(94 222) rotate(53) scale(0.77)"/>
+    <use href="#diamond" transform="translate(358 412) rotate(38) scale(0.65)"/>
+    <use href="#wink" transform="translate(426 183) rotate(1) scale(0.56)"/>
+    <use href="#dot" transform="translate(262 161) rotate(-4) scale(1.14)"/>
+    <use href="#star" transform="translate(185 267) rotate(15) scale(0.69)"/>
+    <use href="#dash" transform="translate(277 53) rotate(-21) scale(1.02)"/>
+    <use href="#dash" transform="translate(189 171) rotate(-41) scale(1.09)"/>
+    <use href="#star" transform="translate(332 136) rotate(20) scale(0.77)"/>
+    <use href="#star" transform="translate(404 209) rotate(-15) scale(0.61)"/>
+    <use href="#diamond" transform="translate(86 306) rotate(2) scale(1.09)"/>
+    <use href="#dot" transform="translate(257 90) rotate(52) scale(0.71)"/>
+    <use href="#wink" transform="translate(63 124) rotate(10) scale(0.67)"/>
+    <use href="#dot" transform="translate(26 104) rotate(-50) scale(0.56)"/>
+    <use href="#star" transform="translate(457 244) rotate(28) scale(1.08)"/>
+    <use href="#star" transform="translate(314 66) rotate(55) scale(1.06)"/>
+    <use href="#wink" transform="translate(446 156) rotate(-22) scale(0.95)"/>
+    <use href="#wink" transform="translate(46 399) rotate(-49) scale(0.89)"/>
+    <use href="#dot" transform="translate(444 131) rotate(-18) scale(0.88)"/>
+    <use href="#dash" transform="translate(431 385) rotate(-58) scale(1.14)"/>
+    <use href="#dot" transform="translate(259 30) rotate(15) scale(0.83)"/>
+    <use href="#dash" transform="translate(125 9) rotate(-25) scale(1.15)"/>
+    <use href="#dot" transform="translate(223 358) rotate(1) scale(1.07)"/>
+    <use href="#diamond" transform="translate(179 358) rotate(-30) scale(0.72)"/>
+    <use href="#dot" transform="translate(186 127) rotate(6) scale(0.90)"/>
+    <use href="#dash" transform="translate(480 303) rotate(-27) scale(1.03)"/>
+    <use href="#wink" transform="translate(26 203) rotate(-2) scale(1.03)"/>
+    <use href="#diamond" transform="translate(489 52) rotate(-2) scale(0.55)"/>
+    <use href="#star" transform="translate(28 292) rotate(-22) scale(0.86)"/>
+    <use href="#diamond" transform="translate(11 287) rotate(27) scale(0.71)"/>
+    <use href="#diamond" transform="translate(429 37) rotate(-31) scale(1.02)"/>
+    <use href="#dash" transform="translate(382 143) rotate(-21) scale(0.79)"/>
+    <use href="#wink" transform="translate(502 283) rotate(12) scale(0.67)"/>
+    <use href="#dash" transform="translate(72 34) rotate(-15) scale(1.09)"/>
+    <use href="#dot" transform="translate(120 280) rotate(49) scale(1.07)"/>
+    <use href="#wink" transform="translate(126 390) rotate(-56) scale(1.02)"/>
+    <use href="#wink" transform="translate(358 169) rotate(47) scale(0.59)"/>
+    <use href="#dot" transform="translate(329 123) rotate(-3) scale(0.74)"/>
+    <use href="#dot" transform="translate(256 58) rotate(53) scale(0.58)"/>
+    <use href="#diamond" transform="translate(500 153) rotate(-59) scale(1.14)"/>
+    <use href="#star" transform="translate(192 374) rotate(62) scale(0.77)"/>
+    <use href="#dash" transform="translate(141 381) rotate(24) scale(0.92)"/>
+    <use href="#wink" transform="translate(461 56) rotate(48) scale(1.02)"/>
+    <use href="#wink" transform="translate(355 299) rotate(42) scale(0.89)"/>
+    <use href="#wink" transform="translate(447 357) rotate(35) scale(0.85)"/>
+    <use href="#dot" transform="translate(409 240) rotate(-17) scale(0.65)"/>
+    <use href="#diamond" transform="translate(39 352) rotate(-11) scale(1.14)"/>
+    <use href="#dash" transform="translate(195 54) rotate(-6) scale(0.80)"/>
+    <use href="#dot" transform="translate(199 336) rotate(-57) scale(0.75)"/>
+    <use href="#dash" transform="translate(211 168) rotate(-27) scale(0.96)"/>
+    <use href="#dash" transform="translate(9 178) rotate(26) scale(0.84)"/>
+    <use href="#dash" transform="translate(389 115) rotate(53) scale(0.97)"/>
+    <use href="#diamond" transform="translate(429 57) rotate(11) scale(0.73)"/>
+    <use href="#star" transform="translate(209 318) rotate(43) scale(1.07)"/>
+    <use href="#star" transform="translate(132 149) rotate(36) scale(0.68)"/>
+    <use href="#dot" transform="translate(283 235) rotate(14) scale(1.10)"/>
+    <use href="#dot" transform="translate(190 323) rotate(-55) scale(0.85)"/>
+    <use href="#star" transform="translate(110 43) rotate(-60) scale(1.01)"/>
+    <use href="#dash" transform="translate(462 224) rotate(53) scale(0.75)"/>
+    <use href="#wink" transform="translate(320 373) rotate(6) scale(0.82)"/>
+    <use href="#wink" transform="translate(228 279) rotate(-29) scale(0.61)"/>
+    <use href="#diamond" transform="translate(257 125) rotate(-50) scale(0.81)"/>
+    <use href="#wink" transform="translate(441 68) rotate(-5) scale(0.59)"/>
+    <use href="#diamond" transform="translate(156 241) rotate(-36) scale(0.96)"/>
+    <use href="#diamond" transform="translate(341 54) rotate(5) scale(0.62)"/>
+    <use href="#wink" transform="translate(19 229) rotate(16) scale(1.09)"/>
+    <use href="#dot" transform="translate(130 57) rotate(11) scale(0.65)"/>
+    <use href="#dot" transform="translate(463 175) rotate(-46) scale(0.65)"/>
+    <use href="#dash" transform="translate(327 334) rotate(-22) scale(0.65)"/>
+    <use href="#dot" transform="translate(478 242) rotate(-14) scale(0.58)"/>
+    <use href="#star" transform="translate(305 71) rotate(-41) scale(0.87)"/>
+    <use href="#star" transform="translate(391 364) rotate(6) scale(1.03)"/>
+  </g>
+</svg>
