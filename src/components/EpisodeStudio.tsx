@@ -28,7 +28,8 @@ function toggle(values: string[], value: string) {
   return values.includes(value) ? values.filter(item => item !== value) : [...values, value];
 }
 
-export function EpisodeStudio({ chats, activeChatId, darkMode, viewMode, onClose, onChat, onPublished }: {
+export function EpisodeStudio({ initialEpisode, chats, activeChatId, darkMode, viewMode, onClose, onChat, onPublished }: {
+  initialEpisode?: Episode | null;
   chats: ChatSession[];
   activeChatId: string;
   darkMode: boolean;
@@ -38,8 +39,8 @@ export function EpisodeStudio({ chats, activeChatId, darkMode, viewMode, onClose
   onPublished: (chats: ChatSession[]) => void;
 }) {
   const [saved, setSaved] = useState<Episode[]>([]);
-  const [draft, setDraft] = useState<Episode>(newEpisode);
-  const [view, setView] = useState<View>("timeline");
+  const [draft, setDraft] = useState<Episode>(() => initialEpisode || newEpisode());
+  const [view, setView] = useState<View>(initialEpisode ? "preview" : "timeline");
   const [selectedId, select] = useState("");
   const [chatId, setChatId] = useState(activeChatId);
   const [ready, setReady] = useState(false);
@@ -80,13 +81,13 @@ export function EpisodeStudio({ chats, activeChatId, darkMode, viewMode, onClose
     void getEpisodes().then(items => {
       if (!active) return;
       setSaved(items);
-      if (items[0]) setDraft(items[0]);
+      if (!initialEpisode && items[0]) setDraft(items[0]);
       setReady(true);
     }).catch(() => {
       if (active) { setError("Browser storage could not load saved episodes."); setReady(true); }
     });
     return () => { active = false; request.current?.abort(); };
-  }, []);
+  }, [initialEpisode]);
 
   const edit = (patch: Partial<Episode>) => {
     setDraft(previous => ({ ...previous, ...patch }));

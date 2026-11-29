@@ -1,3 +1,4 @@
+import { screenshotOffsets } from "./screenshotPages";
 import type { EpisodeClip } from "./episode";
 import { hasPreparedMessageImage, prepareVideoArtwork, renderCanvasFrame } from "./videoExporter";
 
@@ -77,7 +78,7 @@ export function fileSlug(title: string) {
 }
 
 export async function renderEpisodeScreenshots(clips: EpisodeClip[], options: {
-  title: string; format: "portrait" | "social" | "wide"; darkMode?: boolean; signal?: AbortSignal;
+  title: string; format: "portrait" | "social" | "wide"; darkMode?: boolean; signal?: AbortSignal; offsets?: Record<number, number>; previewPage?: number; onPages?: (offsets: number[]) => void;
 }, onProgress?: (finished: number, total: number) => void): Promise<DownloadFile[]> {
   if (!clips.length) throw new Error("Choose a scene or message range to capture.");
   const viewMode = options.format === "wide" ? "desktop" : "mobile";
@@ -93,53 +94,28 @@ export async function renderEpisodeScreenshots(clips: EpisodeClip[], options: {
     const messages = clip.session.messages.slice(clip.start, clip.end);
     if (!messages.length) throw new Error(`“${clip.title}” has no messages to capture.`);
     await prepareVideoArtwork(clip.session, messages);
+    options.signal?.throwIfAborted();
     const unavailable = messages.findIndex(message => message.mediaType === "image" && (!message.mediaUrl || !hasPreparedMessageImage(message.mediaUrl)));
     if (unavailable >= 0) throw new Error(`“${clip.title}” has an unavailable photo on message ${clip.start + unavailable + 1}. Replace it or adjust the export range.`);
     const params = {
       width, session: clip.session, typingMsg: null, composerText: "", viewMode: viewMode as "desktop" | "mobile",
-      darkMode: Boolean(options.darkMode), partBadge: "Page",
+      darkMode: Boolean(options.darkMode),
     };
-    // Measure with the same bubble layout used to draw each screenshot.
-    const requiredHeight = (items: typeof messages) => renderCanvasFrame({
-      ...params, ctx: measure, height: standardHeight, messages: items, measureOnly: true,
+    let pages: number[] = [];
+    renderCanvasFrame({
+      ...params, ctx: measure, height: standardHeight, messages, measureOnly: true,
+      onLayout: (bubbles, viewport) => { pages = screenshotOffsets(bubbles, viewport, options.offsets); },
     });
-    const pages: (typeof messages)[] = [];
-    let page: typeof messages = [];
-    const chunks = (message: (typeof messages)[number]): typeof messages => {
-      if (requiredHeight([message]) <= 2000) return [message];
-      const glyphs = Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(message.text), token => token.segment);
-      if (glyphs.length < 2) throw new Error("A message is too tall to fit in a screenshot.");
-      const midpoint = Math.floor(glyphs.length / 2);
-      let split = midpoint;
-      while (split > midpoint * .75 && !/\s/.test(glyphs[split - 1])) split--;
-      if (split <= midpoint * .75) split = midpoint;
-      return [
-        ...chunks({ ...message, text: glyphs.slice(0, split).join("") }),
-        ...chunks({ ...message, id: message.id + "-continued-" + split, text: glyphs.slice(split).join(""),
-          mediaType: undefined, mediaUrl: undefined, replyTo: undefined, forwarded: undefined }),
-      ];
-    };
-    for (const message of messages) for (const part of chunks(message)) {
-      if (page.length && requiredHeight([...page, part]) > standardHeight) {
-        pages.push(page);
-        page = [];
-      }
-      page.push(part);
-    }
-    if (page.length) pages.push(page);
-
-    for (const [pageIndex, items] of pages.entries()) {
+    options.onPages?.(pages);
+    canvas.width = pixelWidth;
+    canvas.height = Math.round(standardHeight * scale);
+    const ctx = canvas.getContext("2d", { alpha: false });
+    if (!ctx) throw new Error("Screenshot rendering is unavailable.");
+    ctx.setTransform(scale, 0, 0, canvas.height / standardHeight, 0, 0);
+    for (const [pageIndex, offset] of pages.entries()) {
       options.signal?.throwIfAborted();
-      const height = Math.max(standardHeight, requiredHeight(items));
-      canvas.width = pixelWidth;
-      canvas.height = Math.ceil(height * scale);
-      const ctx = canvas.getContext("2d", { alpha: false });
-      if (!ctx) throw new Error("Screenshot rendering is unavailable.");
-      ctx.scale(scale, canvas.height / height);
-      renderCanvasFrame({
-        ...params, ctx, height, messages: items, smoothScrollY: 0,
-        partBadge: clips.length > 1 ? `Scene ${sceneIndex + 1} · ${pageIndex + 1}/${pages.length}` : `${pageIndex + 1}/${pages.length}`,
-      });
+      if (options.previewPage !== undefined && options.previewPage !== pageIndex) continue;
+      renderCanvasFrame({ ...params, ctx, height: standardHeight, messages, smoothScrollY: offset });
       const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(
         value => value ? resolve(value) : reject(new Error("Could not save a screenshot.")), "image/png",
       ));

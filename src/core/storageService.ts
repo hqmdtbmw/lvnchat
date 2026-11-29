@@ -296,32 +296,33 @@ export async function saveEpisode(episode: Episode, chats: ChatSession[] = []): 
 }
 
 export async function saveChatSession(session: ChatSession): Promise<void> {
-  const updatedSession = { ...session, updatedAt: Date.now() };
+  return saveChatSessions([session]);
+}
 
+export async function saveChatSessions(sessions: ChatSession[]): Promise<void> {
+  const updated = sessions.map(session => ({ ...session, updatedAt: Date.now() }));
+  let db: IDBDatabase;
   try {
-    const db = await getDB();
-    const { dehydrated, blobs } = extractMediaFromSession(updatedSession);
-    return await new Promise((resolve, reject) => {
-      const tx = db.transaction([STORE_NAME, MEDIA_STORE], "readwrite");
-      const store = tx.objectStore(STORE_NAME);
-      const mediaStore = tx.objectStore(MEDIA_STORE);
-      for (const record of blobs) {
-        mediaStore.put(record);
-      }
-      store.put(dehydrated);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error || new Error("Storage write failed."));
-      tx.onabort = () =>
-        reject(tx.error || new Error("Storage transaction aborted."));
-    });
+    db = await getDB();
   } catch {
-    // Fallback to localStorage only when IndexedDB is completely unavailable
     const list = getFallbackSessions();
-    const idx = list.findIndex((s) => s.id === session.id);
-    if (idx >= 0) list[idx] = updatedSession;
-    else list.unshift(updatedSession);
-    saveFallbackSessions(list);
+    const changes = new Map(updated.map(chat => [chat.id, chat]));
+    saveFallbackSessions([...changes.values(), ...list.filter(chat => !changes.has(chat.id))]);
+    return;
   }
+  const records = updated.map(extractMediaFromSession);
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction([STORE_NAME, MEDIA_STORE], "readwrite");
+    const store = tx.objectStore(STORE_NAME);
+    const mediaStore = tx.objectStore(MEDIA_STORE);
+    for (const { dehydrated, blobs } of records) {
+      for (const record of blobs) mediaStore.put(record);
+      store.put(dehydrated);
+    }
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error || new Error("Storage write failed."));
+    tx.onabort = () => reject(tx.error || new Error("Storage transaction aborted."));
+  });
 }
 
 export async function getAllChatSessions(): Promise<ChatSession[]> {

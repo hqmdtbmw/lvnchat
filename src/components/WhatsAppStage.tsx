@@ -11,7 +11,7 @@ import {
   MoreVertical,
   Smile,
   Paperclip,
-  Camera,
+  ImagePlus,
   Mic,
   Send,
   Lock,
@@ -57,9 +57,12 @@ interface WhatsAppStageProps {
   onComposerTextChange: (text: string) => void;
   onSendMessage: (e: FormEvent) => void;
   onSendVoiceNote?: (text: string, emotion: VoiceEmotion) => void;
-  onSendImage?: (imageDataUrl: string, caption?: string) => void;
+  onImage: (message?: ChatMessage) => void;
   onUpdateMessage?: (msgId: string, patch: Partial<ChatMessage>) => void;
   replyingTo: ChatMessage | null;
+  incomingName?: string; onOpenIncoming: () => void; onReturnToGroup?: () => void;
+  onInspect: (id: string, mode: "evidence" | "cue") => void;
+  onTakeOverAt: (count: number) => void;
   onStartReply: (msg: ChatMessage) => void;
   onForward: (msg: ChatMessage) => void;
   onCancelReply: () => void;
@@ -88,8 +91,8 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
   const stage = useRef<HTMLDivElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const composer = useRef<HTMLTextAreaElement>(null);
-  const imageInputRef = useRef<HTMLInputElement>(null);
-  const swipe = useRef<{ x: number; y: number; id: string } | null>(null);
+  const swipe = useRef<{ x: number; y: number; id: string; pointer: number; engaged: boolean } | null>(null);
+  const suppressTap = useRef("");
   const [drag, setDrag] = useState<{ id: string; offset: number } | null>(null);
   const reply = p.replyingTo || p.autoReply;
   const [bottom, setBottom] = useState(true);
@@ -197,6 +200,10 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
             requestAnimationFrame(() => composer.current?.focus());
           }}><Reply size={15} />Reply</button>}
           {message.type === "chat" && <button onClick={() => { setSelected(null); p.onForward(message); }}><Forward size={15} />Forward message</button>}
+          {message.type === "chat" && message.mediaType !== "voice-note" && <button onClick={() => { setSelected(null); p.onImage(message); }}><ImagePlus size={15} />{message.mediaType === "image" ? "Replace image" : "Add an image"}</button>}
+          <button onClick={() => { setSelected(null); p.onTakeOverAt(index + 1); }}>Take over here</button>
+          <button onClick={() => { setSelected(null); p.onInspect(message.id, "evidence"); }}>Why does this person know that?</button>
+          {s.isGroup && <button onClick={() => { setSelected(null); p.onInspect(message.id, "cue"); }}>{message.privateIdea ? "Review private message idea" : "Schedule private message"}</button>}
           <button onClick={() => { setSelected(null); p.onRehearse(index); }}>Play from here</button>
         </div>
         <button onClick={() => setSelected(null)}>Close</button>
@@ -306,7 +313,7 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
   useEffect(() => {
     if (composer.current) {
       composer.current.style.height = "24px";
-      composer.current.style.height = `${Math.min(92, composer.current.scrollHeight)}px`;
+      composer.current.style.height = `${Math.max(24, Math.min(92, composer.current.scrollHeight))}px`;
     }
   }, [composerText]);
 
@@ -438,17 +445,6 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
     }
   };
 
-  const handleImageFileSelected = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      p.onSendImage?.(String(reader.result), composerText.trim() || undefined);
-    };
-    reader.readAsDataURL(file);
-    e.target.value = "";
-  };
-
   const avatar = s.isGroup ? (
     <span className="wa-group-avatar">
       <Users size={22} />
@@ -490,7 +486,7 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
         event.stopPropagation();
         if ((event.target as HTMLElement).closest("dialog")) return;
         const id = (event.target as HTMLElement).closest<HTMLElement>("[data-message-id]")?.dataset.messageId;
-        if (id && !p.playing) setSelected(id);
+        if (id) { if (p.playing) p.onPauseEdit(); setSelected(id); }
         else setChannelMenu(true);
       }}
       style={look ? {
@@ -561,6 +557,8 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
           </div>
         )}
         <header className="wa-header">
+          {p.onReturnToGroup && <button type="button" className="wa-inbox-cue" onClick={p.onReturnToGroup}>Back to group</button>}
+          {p.incomingName && <button type="button" className="wa-inbox-cue" onClick={p.onOpenIncoming}>Private message · {p.incomingName}</button>}
           {!desktop && <ArrowLeft size={22} />}
           <div className="wa-header-avatar">{avatar}</div>
           <div className="wa-contact">
@@ -614,7 +612,7 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
             </div>
           </Modal>
         )}
-        <div className="wa-stream-wrap" inert={p.playing}>
+        <div className="wa-stream-wrap">
           <div
             className="wa-wallpaper"
             style={{
@@ -694,24 +692,30 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
                         : undefined,
                   }}
                   onPointerDown={(e) => {
-                    if (e.button === 0)
-                      swipe.current = { x: e.clientX, y: e.clientY, id: m.id };
+                    if (e.button !== 0 || !e.isPrimary || (e.target as Element).closest("input, select, textarea, .wa-voice-card, .wa-quoted, .wa-bubble-menu")) return;
+                    suppressTap.current = "";
+                    swipe.current = { x: e.clientX, y: e.clientY, id: m.id, pointer: e.pointerId, engaged: false };
                   }}
                   onPointerMove={(e) => {
                     const start = swipe.current;
-                    if (
-                      start?.id === m.id &&
-                      Math.abs(e.clientY - start.y) < 30
-                    )
-                      setDrag({
-                        id: m.id,
-                        offset: Math.max(0, Math.min(65, e.clientX - start.x)),
-                      });
+                    if (!start || start.id !== m.id || start.pointer !== e.pointerId) return;
+                    const dx = e.clientX - start.x, dy = Math.abs(e.clientY - start.y);
+                    if (!start.engaged && dy > 12 && dy > Math.abs(dx)) { swipe.current = null; return; }
+                    if (!start.engaged && dx > 10 && dx > dy * 1.35) {
+                      start.engaged = true;
+                      e.currentTarget.setPointerCapture(e.pointerId);
+                    }
+                    if (start.engaged) setDrag({ id: m.id, offset: Math.max(0, Math.min(64, dx)) });
                   }}
-                  onPointerUp={() => {
-                    if (drag?.id === m.id && drag.offset > 42) {
+                  onPointerUp={event => {
+                    const start = swipe.current;
+                    if (start?.id === m.id && start.pointer === event.pointerId && start.engaged) {
+                      suppressTap.current = m.id;
+                    }
+                    if (start?.id === m.id && start.pointer === event.pointerId && start.engaged && event.clientX - start.x >= 42) {
+                      if (p.playing) p.onPauseEdit();
                       p.onStartReply(m);
-                      composer.current?.focus();
+                      requestAnimationFrame(() => composer.current?.focus({ preventScroll: true }));
                     }
                     swipe.current = null;
                     setDrag(null);
@@ -720,7 +724,15 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
                     swipe.current = null;
                     setDrag(null);
                   }}
+                  onClickCapture={event => {
+                    if (suppressTap.current === m.id) {
+                      suppressTap.current = "";
+                      event.preventDefault();
+                      event.stopPropagation();
+                    }
+                  }}
                 >
+                  {drag?.id === m.id && drag.offset >= 14 && <span className="wa-swipe-reply" aria-hidden="true"><Reply size={17} /></span>}
                   {s.isGroup && !outgoing && (
                     <span className="wa-group-sender-avatar">
                       {first && sender && (
@@ -779,7 +791,7 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
                     )}
                     {m.mediaType === "image" && m.mediaUrl && (
                       <img
-                        className="wa-media"
+                        className="wa-media wa-photo"
                         src={m.mediaUrl}
                         alt={m.text || "Shared image"}
                       />
@@ -893,9 +905,7 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
                     <button
                       className="wa-bubble-menu"
                       aria-label={`Actions for message ${i + 1}`}
-                      onClick={() =>
-                        setSelected(selected === m.id ? null : m.id)
-                      }
+                      onClick={() => { if (p.playing) p.onPauseEdit(); setSelected(selected === m.id ? null : m.id); }}
                     >
                       <ChevronDown size={16} />
                     </button>
@@ -1115,13 +1125,6 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
               ))}
             </div>
           )}
-          <input
-            ref={imageInputRef}
-            type="file"
-            accept="image/*"
-            hidden
-            onChange={handleImageFileSelected}
-          />
           <form className="wa-composer" onSubmit={p.onSendMessage}>
             <div className="wa-composer-input">
               <button
@@ -1172,9 +1175,10 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
                 </button>
                 <button
                   type="button"
-                  title="Attach photo or meme image"
+                  title="Upload or generate an image"
+                  aria-label="Chat image"
                   disabled={p.isAiThinking}
-                  onClick={() => imageInputRef.current?.click()}
+                  onClick={() => p.onImage()}
                   style={{
                     background: "none",
                     color: "inherit",
@@ -1185,22 +1189,6 @@ export function WhatsAppStage(p: WhatsAppStageProps) {
                 >
                   <Paperclip size={21} />
                 </button>
-                {!composerText && (
-                  <button
-                    type="button"
-                    title="Send photo"
-                    onClick={() => imageInputRef.current?.click()}
-                    style={{
-                      background: "none",
-                      color: "inherit",
-                      padding: 0,
-                      display: "grid",
-                      placeItems: "center",
-                    }}
-                  >
-                    <Camera size={22} />
-                  </button>
-                )}
               </span>
             </div>
             {composerText.trim() ? (

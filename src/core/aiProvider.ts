@@ -54,7 +54,7 @@ async function requestSingleModel(request: AiRequest, key = getStoredGeminiApiKe
     generationConfig: { temperature: request.temperature ?? 0.7, responseMimeType: "application/json", maxOutputTokens: request.maxTokens,
       ...(model === "gemini-2.5-flash" ? { thinkingConfig: { thinkingBudget: 512 } } : {}) },
   } : {
-    model, temperature: request.temperature ?? 0.7,
+    model, ...(!(provider === "openai" && /^(?:gpt-5|o[1-9])/.test(model)) ? { temperature: request.temperature ?? 0.7 } : {}),
     ...(provider === "openrouter" ? { max_tokens: request.maxTokens, provider: { require_parameters: true } } : { max_completion_tokens: request.maxTokens }),
     response_format: { type: "json_object" },
     messages: [{ role: "system", content: system }, { role: "user", content: JSON.stringify(request.input) }],
@@ -168,7 +168,7 @@ export async function requestJson(request: AiRequest, key = getStoredGeminiApiKe
 
 export async function verifyGeminiApiKey(key: string, model?: string): Promise<{ valid: boolean; status: number; message: string }> {
   try {
-    const result = await requestJson({ system: 'Return {"ok":true}.', input: "Connection check", maxTokens: 1024, temperature: 0, model }, key);
+    const result = await requestSingleModel({ system: 'Return {"ok":true}.', input: "Connection check", maxTokens: 1024, temperature: 0, model }, key);
     if (!(result.value as {ok?: boolean})?.ok) throw new AiError("Unexpected connection-check response.");
     return { valid: true, status: 200, message: `Connected to ${result.provider} (${result.model}).` };
   } catch (error) { return { valid: false, status: error instanceof AiError ? error.status : 0, message: error instanceof Error ? error.message : "Connection failed." }; }

@@ -1,0 +1,22 @@
+.story-part-bar,.story-part-tabs,.story-part-move,.perspective-actions { display:flex; align-items:center; gap:6px; min-width:0; }
+.story-part-bar { margin:0 0 12px; padding:5px; border:1px solid var(--ui-line); border-radius:16px; background:#fff; }
+.story-part-tabs { overflow-x:auto; padding:1px 3px; scrollbar-width:thin; }
+.story-part-tabs button { flex:none; min-height:33px; padding:5px 13px; border-radius:13px 13px 7px 7px; background:var(--ui-canvas); color:var(--ui-ink); white-space:nowrap; }
+.story-part-tabs button[aria-current] { background:var(--ui-solid); color:#fff; }
+.story-part-tabs button[data-dragging="true"] { opacity:.5; }
+.story-part-tabs .story-part-add,.story-part-move button { min-width:32px; min-height:32px; padding:4px; border-radius:50%; }
+.story-part-bar small { color:var(--ui-muted); margin-left:5px; white-space:nowrap; }
+.story-inbox-trigger { border-radius:999px; min-height:30px; padding:4px 8px; white-space:nowrap; margin-left:auto; }
+.story-thread-list,.story-length { display:grid; gap:6px; }
+.story-thread-list button { display:grid; width:100%; gap:3px; text-align:left; padding:9px 11px; border-radius:14px; background:var(--ui-canvas); }
+.story-thread-list button[aria-current] { outline:1px solid #555; }
+.story-thread-list small { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; color:var(--ui-muted); }
+.story-length-track { display:grid; grid-template-columns:repeat(12,1fr); gap:3px; }
+.story-length-track i { height:5px; border-radius:5px; background:#e6e6e6; }
+.story-length-track i[data-filled="true"] { background:var(--ui-solid); }
+.story-length output { display:grid; gap:2px; margin-bottom:6px; }
+.story-length small { color:var(--ui-muted); }
+.perspective-actions { flex-wrap:wrap; }
+.floating-preview-controls .preview-pov { width:auto; max-width:135px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-inline:8px; font-size:11px; }
+.episode-fields label.story-part-generate { display:flex; align-items:center; gap:7px; }
+@media(max-width:640px){.story-part-bar{flex-wrap:wrap}.story-part-tabs{flex:1}.story-part-bar small{order:3}}

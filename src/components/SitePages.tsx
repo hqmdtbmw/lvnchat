@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { ArrowUpRight, BarChart3, BookOpen, CircleHelp, Film, ShieldCheck, Users } from "lucide-react";
+import { ArrowUpRight, BarChart3, CircleHelp, Film, ShieldCheck, Users } from "lucide-react";
 import { createUserWithEmailAndPassword, EmailAuthProvider, linkWithCredential, onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, signInWithEmailAndPassword, signOut, type User } from "firebase/auth";
 import { collection, doc, getCount, getDoc, query, Timestamp, where } from "firebase/firestore/lite";
 import { auth, database, recordPlatformVisit, usageAllowed, usagePreference } from "../core/firebaseClient";
 import { cloudEnabled } from "../core/deployment";
+import { HelpGuide } from "./HelpGuide";
 import "./sitePages.css";
 
 export function SitePages({ page }: { page: string }) {
@@ -18,7 +19,7 @@ export function SitePages({ page }: { page: string }) {
       </nav>
     </header>
     <main className="site-main" id="main">
-      {page === "account" ? <Account /> : page === "admin" ? <Admin /> : page === "privacy" ? <Privacy /> : page === "help" ? <Help /> : <PageHeading icon={<CircleHelp />} title="This page isn’t here" text="Check the link or go back to Studio." />}
+      {page === "account" ? <Account /> : page === "admin" ? <Admin /> : page === "privacy" ? <Privacy /> : page === "help" ? <HelpGuide /> : <PageHeading icon={<CircleHelp />} title="This page isn’t here" text="Check the link or go back to Studio." />}
     </main>
     <footer className="site-footer"><span>LvnChat Studio</span><nav aria-label="Product information"><a href="/help">Help</a><a href="/privacy">Privacy</a><a href="/account">Account</a><a href="/admin">Admin</a></nav></footer>
   </div>;
@@ -26,18 +27,6 @@ export function SitePages({ page }: { page: string }) {
 
 function PageHeading({ icon, title, text }: { icon: ReactNode; title: string; text: string }) {
   return <div className="site-heading"><div className="site-icon">{icon}</div><h1>{title}</h1><p>{text}</p></div>;
-}
-
-function Help() {
-  return <>
-    <PageHeading icon={<BookOpen />} title="LvnChat Help" text="Create, rehearse, and share chat stories." />
-    <div className="site-grid">
-      <article><h2>Set the scene</h2><p>Choose Make a story. Add your premise and cast, choose who holds the phone, and start with a direct chat or group. Change the phone owner to see the story from another perspective.</p></article>
-      <article><h2>Edit in the preview</h2><p>Right-click a message for actions, or use the conversation menu to add a message. In the preview, Ctrl or Command + Shift + Enter opens the message editor.</p></article>
-      <article><h2>Make an episode</h2><p>Add chats to Episode Studio, set up choices, then rehearse the path you want to export. To share a link, sign in and create a private review version first.</p></article>
-      <article><h2>Export or back up</h2><p>Use Export for screenshots and video. Use the story library to download a project backup you can reimport on another device.</p></article>
-    </div>
-  </>;
 }
 
 function Privacy() {
@@ -54,7 +43,7 @@ function Privacy() {
         }} /> Share basic usage on this browser</label>
       </article>
       <article><h2>Stories and accounts</h2><p>Studio saves drafts in this browser. Firebase stores account details and the versions you choose to publish or share as private reviews. Anyone with a private review link can open that version.</p></article>
-      <article><h2>AI providers</h2><p>When you generate dialogue or voices using a connected provider, LvnChat sends it the relevant prompt and story context. Manage your provider keys from Studio Settings.</p></article>
+      <article><h2>AI providers</h2><p>Connected providers receive the information needed for the dialogue, voice, or image request. Image requests include nearby dialogue only when you select it in the image dialog. Saved image keys stay in this browser.</p></article>
     </div>
   </>;
 }

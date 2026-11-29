@@ -113,6 +113,8 @@ export interface ChatMessage {
   badge?: string;
   mediaType?: "snake-selfie" | "image" | "voice-note";
   mediaUrl?: string;
+  privateIdea?: { senderId: string; text: string };
+  imageIdea?: string;
   voiceDurationSec?: number;
   voiceAudioUrl?: string; // Base64 audio data URL from ElevenLabs / Gemini TTS
   voiceEmotion?: VoiceEmotion;
@@ -122,6 +124,7 @@ export interface ChatMessage {
   typingDuration?: number; // Explicit override for typing time (ms)
   replyTo?: QuotedReply;
   forwarded?: boolean;
+  forwardedFromId?: string;
   reactions?: string[];
   sfx?: SoundEffectType; // Optional viral sound effect triggered when message drops
 }
@@ -161,6 +164,12 @@ export interface ChatSession {
   endingCallerName?: string;
   partNumber: number;
   parentChatId?: string; // Links sequels (Part 2 -> Part 1)
+  inboxCue?: { messageId: string; opened: boolean };
+  inboxFolder?: boolean;
+  inboxPartId?: string; // Additional private thread inside an inbox part
+  branchOrigin?: { chatId: string; count: number };
+  partLabel?: string;
+  plannedParts?: number;
   continuityMemory?: ContinuityMemory;
   tags?: string[]; // e.g. ['comedy', 'banks', 'adhd', 'tech']
   createdAt: number;

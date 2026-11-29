@@ -2,6 +2,7 @@ import { forwardedMessage } from "../src/core/forwardMessage";
 import { canonizeEpisode, nextSeasonEpisode, type Season } from "../src/core/season";
 import { chatLook, conversationSubtitle, messageClock, readableChatAccent, startsMessageBurst, voiceClock } from "../src/core/chatLook";
 import { wallpaperPatternStyle, wallpaperSettings } from "../src/core/wallpaper";
+import { composeImagePrompt, requestChatImage, requestsImageBeat } from "../src/core/chatImage";
 import { computeRealisticSchedule } from "../src/core/timingEngine";
 import { addEpisodeChat, episodePlayback, episodeSceneContext, knowledgeBefore, newEpisode, resolveEpisodeClip, sampleEpisodePlayback } from "../src/core/episode";
 import { generateEpisodeScene, planEpisode, validateEpisodePlan } from "../src/core/episodeAi";
@@ -466,4 +467,119 @@ test("message groups handle quiet gaps and midnight, and dark labels stay readab
   const dark = chatLook(true);
   assert.notEqual(readableChatAccent("#082032", dark.incoming, dark.accent), "#082032");
   assert.equal(readableChatAccent("#e0efff", dark.incoming, dark.accent), "#e0efff");
+});
+
+test("photo ideas stay opt-in and only one relevant suggestion survives validation", () => {
+  assert.equal(requestsImageBeat("Ada sends a photo of the mistaken address."), true);
+  assert.equal(requestsImageBeat("Ada sends a note. Do not send a photo."), false);
+  assert.equal(requestsImageBeat("A story about a photographer."), false);
+  const source = rawStory();
+  const output = { ...source, messages: source.messages.map((line, index) => ({
+    ...line, imageIdea: index < 3 ? "A handwritten package label." : undefined,
+  })) };
+  const rules = { mode: "story" as const, min: 15, max: 18, voice: false };
+  assert.equal(validateOutput(output, rules).messages.filter(line => line.imageIdea).length, 0);
+  assert.equal(validateOutput(output, { ...rules, imageIdea: true }).messages.filter(line => line.imageIdea).length, 1);
+});
+
+test("image requests select a provider once and keep the author’s style and privacy choices", async () => {
+  const common = { key: "test-token", prompt: "A paper boat on a desk", style: "comic" as const, ratio: "3:4" as const };
+  assert.match(composeImagePrompt(common), /comic panel/);
+  assert.doesNotMatch(composeImagePrompt(common), /Optional fictional scene context/);
+  let requests = 0;
+  const mockGemini: typeof fetch = async (url, init) => {
+    requests++;
+    assert.match(String(url), /gemini-3\.1-flash-lite-image:generateContent/);
+    assert.equal(new Headers(init?.headers).get("x-goog-api-key"), "test-token");
+    const body = JSON.parse(String(init?.body));
+    assert.deepEqual(body.generationConfig, { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "3:4" } });
+    assert.match(body.contents[0].parts[0].text, /The desk is blue/);
+    return Response.json({ candidates:[{ content:{ parts:[
+      { thought: true, inlineData: { mimeType:"image/jpeg", data:"AA==" } },
+      { inlineData: { mimeType:"image/png", data:"AQI=" } },
+    ] } }] });
+  };
+  const image = await requestChatImage({ ...common, provider: "gemini", context: "The desk is blue" }, undefined, mockGemini);
+  assert.equal(image.type, "image/png");
+  assert.deepEqual([...new Uint8Array(await image.arrayBuffer())], [1, 2]);
+  assert.equal(requests, 1);
+  await assert.rejects(requestChatImage({ ...common, provider: "pollinations" }, undefined, async (url, init) => {
+    const endpoint = new URL(String(url));
+    assert.equal(endpoint.searchParams.get("model"), "black-forest-labs/flux.1-schnell");
+    assert.equal(endpoint.searchParams.get("width"), "576");
+    assert.equal(new Headers(init?.headers).get("Authorization"), "Bearer test-token");
+    assert(!endpoint.href.includes(common.key));
+    return new Response("", { status: 429 });
+  }), /reached a quota/);
+});
+import { privateThreads, reorderStoryParts, storyParts } from "../src/core/storyParts";
+import { getChatModels } from "../src/core/modelCatalog";
+
+test("inbox threads follow their part after reorder and branches start independent stories", () => {
+  const root = session();
+  const next = { ...root, id: "inbox", title: "Afternoon (Part 2)", partNumber: 2, parentChatId: root.id, inboxFolder: true };
+  const thread = { ...next, id: "another-contact", inboxFolder: false, inboxPartId: next.id };
+  assert.deepEqual(privateThreads([root, next], next).map(chat => chat.id), [next.id]);
+  const reordered = reorderStoryParts([next, root], [root, next, thread]);
+  const dm = reordered.find(chat => chat.id === thread.id)!;
+  assert.equal(dm.partNumber, 1);
+  assert.deepEqual(storyParts(reordered, dm).map(chat => chat.id), [next.id, root.id]);
+  assert.equal(reordered[0].title, "Afternoon (Part 1)");
+  const branch = branchAtMessage(dm, dm.messages[0].id);
+  assert.deepEqual(storyParts([...reordered, branch], branch).map(chat => chat.id), [branch.id]);
+});
+
+test("Gemini catalog paginates, drops speech models and caches per key", async () => {
+  const calls: string[] = [];
+  globalThis.fetch = async (url, init) => {
+    const key = new Headers(init?.headers).get("x-goog-api-key")!;
+    calls.push(key);
+    const next = new URL(String(url)).searchParams.has("pageToken");
+    const names = next ? ["gemini-demo-tts", "gemini-second"] : ["gemini-first"];
+    return Response.json({models: names.map(name => ({name: "models/" + name, supportedGenerationMethods: ["generateContent"]})), nextPageToken: next ? undefined : "second"});
+  };
+  const key = "AIzaCatalogOne";
+  assert.deepEqual((await getChatModels(key)).map(model => model.value), ["gemini-first", "gemini-second"]);
+  await getChatModels(key);
+  await getChatModels("AIzaCatalogTwo");
+  assert.deepEqual(calls, [key, key, "AIzaCatalogTwo", "AIzaCatalogTwo"]);
+});
+import { screenshotOffsets } from "../src/core/screenshotPages";
+import { futureReferences } from "../src/core/storyParts";
+import { receiptStory } from "../src/presets/receiptStory";
+
+test("phone screenshot offsets restart a clipped bubble and cover oversized messages without gaps", () => {
+  const bubbles = [{top:10,bottom:370},{top:380,bottom:580},{top:600,bottom:3000}];
+  const pages = screenshotOffsets(bubbles, 500);
+  assert.equal(pages[0], 0);
+  assert.equal(pages[1], 374);
+  assert.equal(pages.at(-1)! + 500, 3012);
+  for (const offsets of [pages, screenshotOffsets(bubbles, 500, {1:9000,2:-200})]) {
+    offsets.slice(1).forEach((y,i) => { assert.ok(y > offsets[i]); assert.ok(y < offsets[i]+500); });
+  }
+  assert.deepEqual(screenshotOffsets([{top:8,bottom:90}],500), [0]);
+});
+
+test("a scheduled private conversation reads only the triggering group prefix", () => {
+  const [group, thread] = receiptStory();
+  const context = compactContext(thread,[group,thread]);
+  assert.ok(context.transcript.some(row => row.id === group.messages[2].id));
+  assert.ok(!context.transcript.some(row => row.id === group.messages[3].id));
+  assert.deepEqual(context.transcript.at(-1)?.knownTo, thread.participants.map(person => person.id));
+  const owner = group.participants[0];
+  const forward = forwardedMessage(thread.messages[0],owner,"08:42",owner.id);
+  assert.equal(forward.forwardedFromId,thread.messages[0].id);
+  const before = {...group,messages:[forward],partNumber:1};
+  const after = {...thread,inboxPartId:undefined,id:"later",partNumber:2,parentChatId:before.id};
+  assert.equal(futureReferences([before,after],before)[0].source.chat.id,after.id);
+});
+test("a question stays with its short answer if both fit on the next screen", () => {
+  const pages = screenshotOffsets([{top:0,bottom:310},{top:320,bottom:465},{top:480,bottom:525,keepWithPrevious:true},{top:535,bottom:1500}],500);
+  assert.equal(pages[1],314);
+});
+test("a private disclosure is available to its recipient but excluded from shared group context", () => {
+  const [group,dm] = receiptStory();
+  dm.inboxCue!.opened = true;
+  assert.ok(compactContext(group,[group,dm],"",14000,[dm.participants[1].id],true).transcript.some(row=>row.id===dm.messages[0].id));
+  assert.ok(!compactContext(group,[group,dm],"",14000,group.participants.map(p=>p.id),true).transcript.some(row=>row.id===dm.messages[0].id));
 });

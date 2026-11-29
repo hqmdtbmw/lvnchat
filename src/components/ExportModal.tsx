@@ -1,3 +1,4 @@
+import { ScreenshotProof } from "./ScreenshotProof";
 import { VideoProof } from "./VideoProof";
 import { Select } from "./Select";
 import { Modal } from "./Modal";
@@ -28,6 +29,7 @@ import {
 import confetti from "canvas-confetti";
 import { downloadFile, fileSlug, renderEpisodeScreenshots, screenshotDownload } from "../core/screenshotExport";
 
+const EMPTY_OFFSETS: Record<number, number> = {};
 interface ExportModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -51,6 +53,7 @@ export function ExportModal({
   const exportHeading = useRef<HTMLHeadingElement>(null);
   const [exportType, setExportType] = useState<"video" | "carousel" | "png" | "screenshots">("video");
   const [screenshotFormat, setScreenshotFormat] = useState<"portrait" | "social" | "wide">(viewMode === "desktop" ? "wide" : "portrait");
+  const [pageChanges, setPageChanges] = useState<Record<string, Record<number, number>>>({});
   const [screenshotStart, setScreenshotStart] = useState("1");
   const [screenshotEnd, setScreenshotEnd] = useState("");
   const [rangeMode, setRangeMode] = useState<
@@ -274,6 +277,8 @@ export function ExportModal({
   const screenshotRangeValid = Number.isInteger(firstScreenshotMessage) && Number.isInteger(lastScreenshotMessage)
     && firstScreenshotMessage >= 1 && lastScreenshotMessage >= firstScreenshotMessage && lastScreenshotMessage <= totalMsgs;
 
+  const pageKey = [session.id, session.updatedAt, screenshotFormat, firstScreenshotMessage, lastScreenshotMessage].join("/");
+  const pageOffsets = pageChanges[pageKey] || EMPTY_OFFSETS;
   const handleStartExport = async () => {
     if (exportType === "screenshots") {
       if (!screenshotRangeValid) return;
@@ -285,7 +290,7 @@ export function ExportModal({
       try {
         const files = await renderEpisodeScreenshots([{
           id: session.id, title: session.title, session, start: firstScreenshotMessage - 1, end: lastScreenshotMessage,
-        }], { title: session.title, format: screenshotFormat, darkMode, signal: controller.signal });
+        }], { title: session.title, format: screenshotFormat, offsets: pageOffsets, darkMode, signal: controller.signal });
         const file = await screenshotDownload(files, `${fileSlug(session.title)}-screenshots.zip`, controller.signal);
         controller.signal.throwIfAborted();
         downloadFile(file);
@@ -759,7 +764,10 @@ export function ExportModal({
                     <label>First message<input type="number" min="1" max={totalMsgs} value={screenshotStart} onChange={event => setScreenshotStart(event.target.value)} /></label>
                     <label>Last message<input type="number" min="1" max={totalMsgs} placeholder={String(totalMsgs)} value={screenshotEnd} onChange={event => setScreenshotEnd(event.target.value)} /></label>
                   </div>
-                  <p>Pages are measured to fit each message. Multiple PNGs download together as a ZIP.</p>
+                  <p>Swipe through the exported pages in order. A clipped bubble reappears on the next screen. Long messages continue with a few lines of overlap.</p>
+                  {screenshotRangeValid && <ScreenshotProof key={pageKey} session={session} start={firstScreenshotMessage-1} end={lastScreenshotMessage}
+                    format={screenshotFormat} darkMode={Boolean(darkMode)} adjustments={pageOffsets}
+                    onAdjust={(index, offset) => setPageChanges(prev => ({ ...prev, [pageKey]: { ...prev[pageKey], [index]: offset } }))} />}
                   {!screenshotRangeValid && <p role="status">Choose a valid message range.</p>}
                 </div>
               )}

@@ -2,6 +2,8 @@ import geminiMark from "simple-icons/icons/googlegemini.svg?url";
 import routerMark from "simple-icons/icons/openrouter.svg?url";
 import elevenMark from "simple-icons/icons/elevenlabs.svg?url";
 import { getModel, setModel, providerForKey } from "../core/aiProvider";
+import { getChatModels, type ChatModel } from "../core/modelCatalog";
+import { Select } from "./Select";
 import { Modal } from "./Modal";
 import React, { useState, useEffect } from "react";
 import {
@@ -41,16 +43,46 @@ export function ApiKeyModal({ isOpen, onClose, onSaved }: ApiKeyModalProps) {
   const [testingGemini, setTestingGemini] = useState(false);
   const [voiceCount, setVoiceCount] = useState<number | null>(null);
   const [testingEleven, setTestingEleven] = useState(false);
+  const [models, setModels] = useState<ChatModel[]>([]);
+  const [modelLoading, setModelLoading] = useState(false);
+  const [modelError, setModelError] = useState("");
+  const [modelQuery, setModelQuery] = useState("");
+  const [refreshModels, setRefreshModels] = useState(0);
 
   useEffect(() => {
     if (isOpen) {
       setGeminiKey(getStoredGeminiApiKey());
       setModelName(getModel(providerForKey(getStoredGeminiApiKey())));
       setElevenKey(getStoredElevenLabsApiKey());
+      setModels([]);
+      setModelError("");
+      setModelLoading(false);
+      setModelQuery("");
+      setRefreshModels(0);
       setVoiceCount(null);
       setGeminiStatus(null);
     }
   }, [isOpen]);
+
+  useEffect(() => {
+    const key = geminiKey.trim();
+    if (!isOpen || key.length < 12) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      setModelLoading(true);
+      setModelError("");
+      void getChatModels(key, controller.signal, refreshModels > 0).then(result => {
+        if (controller.signal.aborted) return;
+        setModels(result);
+        setModelName(current => result.some(item => item.value === current) ? current : result[0].value);
+      }).catch(error => {
+        if (!controller.signal.aborted) setModelError(error instanceof Error ? error.message : "Could not load chat models.");
+      }).finally(() => {
+        if (!controller.signal.aborted) setModelLoading(false);
+      });
+    }, 350);
+    return () => { window.clearTimeout(timer); controller.abort(); };
+  }, [isOpen, geminiKey, refreshModels]);
 
   const provider = providerForKey(geminiKey.trim());
   const accountLinks = { gemini: "https://aistudio.google.com/app/apikey", openai: "https://platform.openai.com/api-keys", groq: "https://console.groq.com/keys", openrouter: "https://openrouter.ai/settings/keys" };
@@ -130,7 +162,11 @@ export function ApiKeyModal({ isOpen, onClose, onSaved }: ApiKeyModalProps) {
               <input
                 type="password" aria-label="Story provider API key"
                 value={geminiKey}
-                onChange={(e) => { setGeminiKey(e.target.value); setModelName(getModel(providerForKey(e.target.value.trim()))); setGeminiStatus(null); }}
+                onChange={(e) => {
+                  setGeminiKey(e.target.value);
+                  setModelName(getModel(providerForKey(e.target.value.trim())));
+                  setModels([]); setModelLoading(false); setModelError(""); setModelQuery(""); setGeminiStatus(null);
+                }}
                 placeholder="Paste your provider key"
                 className="flex-1 px-3.5 py-2.5 rounded-[var(--detail-radius)] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#008069]"
               />
@@ -138,7 +174,7 @@ export function ApiKeyModal({ isOpen, onClose, onSaved }: ApiKeyModalProps) {
                 <button
                   type="button"
                   onClick={handleTestGemini}
-                  disabled={testingGemini}
+                  disabled={testingGemini || modelLoading}
                   className="px-3 py-2 rounded-[var(--detail-radius)] bg-slate-200/80 hover:bg-slate-300/80 dark:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 cursor-pointer shrink-0"
                 >
                   <RefreshCw
@@ -148,10 +184,19 @@ export function ApiKeyModal({ isOpen, onClose, onSaved }: ApiKeyModalProps) {
                 </button>
               )}
             </div>
-            <label className="text-xs text-slate-600 block">
-              Model ({providerForKey(geminiKey.trim())})
-              <input aria-label="AI model" value={model} onChange={e => { setModelName(e.target.value); setGeminiStatus(null); }} className="w-full mt-1 px-3 py-2 rounded-[var(--detail-radius)] border border-slate-300 text-slate-900 bg-white" />
-            </label>
+            <div className="episode-fields">
+              {models.length > 18 && <label>Find a model<input type="search" value={modelQuery} onChange={event => setModelQuery(event.target.value)} placeholder="Search by model name" /></label>}
+              <label>Chat model
+                <Select label="AI model" value={model}
+                  disabled={!models.length || modelLoading}
+                  options={models.length ? models.filter(item => item.value === model || `${item.label} ${item.value}`.toLowerCase().includes(modelQuery.trim().toLowerCase()))
+                    : [{ value: model, label: geminiKey ? "Current provider default" : "Paste a key to see models" }]}
+                  onChange={value => { setModelName(value); setGeminiStatus(null); }} />
+              </label>
+              {modelLoading && <small role="status">Loading chat models…</small>}
+              {modelError && <div><p role="status">{modelError}</p>
+                <button type="button" className="secondary-button" onClick={() => setRefreshModels(count => count + 1)}>Retry model list</button></div>}
+            </div>
             {geminiStatus && (
               <p
                 className={`text-[11px] font-semibold leading-relaxed p-2.5 rounded-[var(--detail-radius)] ${
@@ -164,7 +209,7 @@ export function ApiKeyModal({ isOpen, onClose, onSaved }: ApiKeyModalProps) {
               </p>
             )}
             <p className="text-[11px] text-slate-500 leading-relaxed">
-              OpenRouter defaults to its free router. You can also enter a specific model ID.
+              The list comes from your provider. Use Verify to check whether the selected model can respond for this key.
             </p>
           </div>
 
@@ -236,6 +281,7 @@ export function ApiKeyModal({ isOpen, onClose, onSaved }: ApiKeyModalProps) {
             </button>
             <button
               type="submit"
+              disabled={savedSuccess || (!!geminiKey.trim() && !models.length && !modelError)}
               className="flex-1 py-2.5 px-4 rounded-[var(--detail-radius)] bg-[#008069] hover:bg-[#006e5a] text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs cursor-pointer"
             >
               {savedSuccess ? (

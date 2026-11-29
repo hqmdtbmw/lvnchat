@@ -78,11 +78,14 @@ import { playSoundEffect, SOUND_EFFECT_META } from "../core/audioEngine";
 import { buildContinuityMemoryFromChain, punchUpMessage, type StoryDirection } from "../core/geminiService";
 import { VIRAL_PREMISE_TEMPLATES } from "../presets/viralTemplates";
 import { Select } from "./Select";
+import { StoryLengthControl, StoryPartsRibbon } from "./StoryPartsRibbon";
+import type { PartOptions } from "../core/storyParts";
 import { maxPatternScale, minPatternScale, wallpaperPatternStyle, wallpaperSettings } from "../core/wallpaper";
 
 type Props = {
   session: ChatSession;
   sessions: ChatSession[];
+  onDemo: () => Promise<boolean>;
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
   onUpdate: (s: ChatSession, keepPlayback?: boolean) => void;
@@ -90,19 +93,27 @@ type Props = {
   onGenerate: (
     prompt: string,
     genre: string,
-    length: "short" | "standard" | "epic",
+    messageCount: number,
     chatType: "auto" | "direct" | "group",
     includeVoiceNotes?: boolean,
     direction?: StoryDirection,
+    plannedParts?: number,
   ) => Promise<boolean>;
-  onSequel: (directorNote?: string) => void;
+  onSequel: (directorNote?: string | PartOptions) => Promise<boolean>;
   onInject: (name: string) => void;
+  onReturnToOriginal: (id: string, start: number) => void;
+  onRepair: (chat: ChatSession, index: number, text: string) => Promise<void>;
+  onPartOrder: (ids: string[]) => Promise<void>;
+  onExportParts: () => void;
+  onDraftThread: () => Promise<void>;
+  onTakeOver: () => void;
   generating: boolean;
   generationError?: string;
   sequelGenerating: boolean;
   onExport: () => void;
   onEpisodes: () => void;
   onForward: (message: ChatMessage) => void;
+  onImage: (message?: ChatMessage) => void;
   onSettings: () => void;
   onToast: (s: string) => void;
   viewMode: "mobile" | "desktop";
@@ -145,9 +156,8 @@ export function Studio(p: Props) {
   const [sort, setSort] = useState("recent");
   const [prompt, setPrompt] = useState("");
   const [genre, setGenre] = useState("comedy");
-  const [length, setLength] = useState<"short" | "standard" | "epic">(
-    "standard",
-  );
+  const [length, setLength] = useState(24);
+  const [plannedParts, setPlannedParts] = useState(1);
   const [createMode, setCreateMode] = useState<"generate" | "blank">("generate");
   const [tone, setTone] = useState<NonNullable<StoryDirection["tone"]>>("natural");
   const [storyPlatform, setStoryPlatform] = useState<"auto" | PlatformSkinType>("auto");
@@ -877,6 +887,8 @@ export function Studio(p: Props) {
             )}
           </div>
         </header>
+        {!library && <StoryPartsRibbon onRepair={p.onRepair} visibleCount={p.visibleCount} chats={p.sessions} active={s} busy={p.sequelGenerating} error={p.generationError || ""}
+          onReturn={p.onReturnToOriginal} onSelect={p.onSelect} onCreate={p.onSequel} onOrder={p.onPartOrder} onDraftThread={p.onDraftThread} onExportParts={p.onExportParts} />}
         {library ? (
           <main className="library-view">
             <div className="library-heading">
@@ -1407,6 +1419,10 @@ export function Studio(p: Props) {
                                       setOptionsId(null);
                                       p.onForward(m);
                                     }}><Forward size={16} />Forward message</button>}
+                                    {m.type === "chat" && !isVn && <button type="button" onClick={() => {
+                                      setOptionsId(null);
+                                      p.onImage(m);
+                                    }}><ImageIcon size={16} />{isImg ? "Replace image" : "Add an image"}</button>}
                                     <button
                                       title="Insert a message below"
                                       aria-label={`Insert after message ${i + 1}`}
@@ -1626,28 +1642,11 @@ export function Studio(p: Props) {
                                   </>
                                 )}
 
-                                {!isVn && (
-                                  <label className="vn-toggle-btn photo-trigger">
+                                {!isVn && m.type === "chat" && (
+                                  <button type="button" className="vn-toggle-btn" onClick={() => p.onImage(m)}>
                                     <ImageIcon size={12} />
-                                    <span>{isImg ? "Replace photo" : "Photo"}</span>
-                                    <input
-                                      type="file"
-                                      accept="image/*"
-                                      aria-label={`Attach photo to message ${i + 1}`}
-                                      onChange={(e) => {
-                                        const file = e.target.files?.[0];
-                                        if (!file) return;
-                                        const reader = new FileReader();
-                                        reader.onload = () =>
-                                          edit(m.id, {
-                                            mediaType: "image",
-                                            mediaUrl: String(reader.result),
-                                          });
-                                        reader.readAsDataURL(file);
-                                        e.target.value = "";
-                                      }}
-                                    />
-                                  </label>
+                                    <span>{isImg ? "Replace photo" : m.imageIdea ? "Review image idea" : "Photo"}</span>
+                                  </button>
                                 )}
 
                                 <Select
@@ -2272,6 +2271,10 @@ export function Studio(p: Props) {
                     onPlay={p.onPlay}
                     onRestart={p.onRestart}
                     speed={p.speed}
+                    perspective={s.participants.find(person => person.id === s.povParticipantId) || s.participants[0]}
+                    group={s.isGroup}
+                    onTakeOver={() => { p.onTakeOver(); setMobileView("preview"); }}
+                    onJoin={p.onInject}
                     onSpeed={() =>
                       p.setSpeed(p.speed === 1 ? 1.5 : p.speed === 1.5 ? 2 : 1)
                     }
@@ -2305,6 +2308,7 @@ export function Studio(p: Props) {
                   >
                     Change
                   </button>
+                  <button type="button" onClick={() => p.onTakeOver()}>Take over</button>
                 </div>
                 {rehearsalOpen ? <SceneRehearsal
                   key={`${s.id}:${rehearsal.line ?? ""}:${rehearsal.range?.start ?? ""}:${rehearsal.range?.end ?? ""}`}
@@ -2706,14 +2710,14 @@ export function Studio(p: Props) {
               } finally {
                 setCreatingBlank(false);
               }
-            } else if (prompt.trim() && await p.onGenerate(prompt, genre, length, chatType, includeVoiceNotes, {
+            } else if (prompt.trim() && await p.onGenerate(prompt, genre, Math.max(length, chatType === "group" ? 3 : 2), chatType, includeVoiceNotes, {
               tone,
               platform: storyPlatform === "auto" ? undefined : storyPlatform,
-            })) {
+            }, plannedParts)) {
               dialog.current?.close();
               setLibrary(false);
               setTab("script");
-              setMobileView("edit");
+              setMobileView("preview");
               setHistory(null);
               setPrompt("");
             }
@@ -2766,6 +2770,9 @@ export function Studio(p: Props) {
                   <details className="wizard-ideas">
                     <summary>Browse story ideas</summary>
                     <div>
+                      <button type="button" onClick={async () => {
+                        if (await p.onDemo()) { dialog.current?.close(); setLibrary(false); setMobileView("preview"); }
+                      }}>Play the private receipt demo</button>
                       {VIRAL_PREMISE_TEMPLATES.map(template => (
                         <button
                           key={template.id}
@@ -2846,13 +2853,11 @@ export function Studio(p: Props) {
                 </label>
                 {createMode === "generate" && (
                   <>
-                    <label className="field-label">
-                      Length
-                      <Select label="Story length" value={length} onChange={value => setLength(value as typeof length)} options={[
-                        { value: "short", label: "Short (15-18 messages)" },
-                        { value: "standard", label: "Standard (22-28 messages)" },
-                        { value: "epic", label: "Epic (34-44 messages)" },
-                      ]} />
+                    <StoryLengthControl count={Math.max(length, chatType === "group" ? 3 : 2)} onCount={setLength} min={chatType === "group" ? 3 : 2} />
+                    <label className="field-label">Planned parts
+                      <Select label="Planned parts" value={String(plannedParts)} onChange={value => setPlannedParts(Number(value))}
+                        options={[1, 2, 3, 4, 5].map(count => ({ value: String(count), label: count === 1 ? "1 part" : `${count} parts` }))} />
+                      <small>Start with Part 1. Use Add next part to continue when ready.</small>
                     </label>
                     <label className="field-label">
                       Dialogue tone

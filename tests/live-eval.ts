@@ -19,6 +19,11 @@ for(const c of selected){
  try{
   let s=await generateSkitWithGemini({prompt:c.prompt,length:'short',...c.options});
   row.session=s;
+  row.blindReview = {lines:s.messages.map(message => message.text), questions:[
+    "Can you identify each speaker from their choices and diction?",
+    "Which message changes what the characters know?",
+    "What earlier detail earns the final reply?"
+  ]};
   const names=s.participants.map(p=>p.name.toLowerCase());
   row.checks={expectedNames:(c.expectedNames||[]).every(n=>names.includes(n.toLowerCase())),forbiddenNames:(c.forbiddenNames||[]).every(n=>!names.includes(n.toLowerCase())),format:c.group===undefined||s.isGroup===c.group,expectedClarification:!c.clarify};
   row.followups=[];

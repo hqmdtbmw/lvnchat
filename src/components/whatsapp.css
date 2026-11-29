@@ -218,10 +218,12 @@
   overflow-wrap: anywhere;
 }
 .wa-message-row {
+  position: relative;
   display: flex;
   margin-top: 3px;
   padding: 0 4px;
 }
+.wa-swipe-reply { position:absolute; left:-33px; top:5px; display:grid; place-items:center; width:27px; height:27px; border-radius:50%; background:var(--wa-header); color:var(--wa-text); pointer-events:none; }
 .wa-message-row.wa-first {
   margin-top: 11px;
 }
@@ -540,6 +542,7 @@
   border-radius: 5px;
   margin-bottom: 6px;
 }
+.wa-photo { max-height:290px; object-fit:contain; }
 .wa-voice {
   display: flex;
   gap: 8px;
@@ -1245,3 +1248,5 @@
   .wa-reveal .wa-bubble,.wa-voice-card[data-playing="true"] .wa-bar-head { animation:none; }
   .wa-voice-card[data-playing="true"] .wa-voice-bars::after,.wa-voice-bars i { transition:none; }
 }
+.wa-header { position: relative; }
+.wa-inbox-cue { position:absolute; z-index:3; top:100%; right:8px; margin-top:6px; border:1px solid var(--wa-muted,#888); background:var(--wa-header,#fff); color:var(--wa-text,#222); font-family:inherit; font-size:12px; font-weight:600; line-height:1.25; border-radius:999px; padding:6px 12px; }

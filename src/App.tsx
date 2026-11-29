@@ -16,6 +16,7 @@ import { DEFAULT_PRESET_SKITS } from "./presets/defaultSkits";
 import {
   getAllChatSessions,
   saveChatSession,
+  saveChatSessions,
   deleteChatSession,
 } from "./core/storageService";
 import {
@@ -41,13 +42,21 @@ import {
 } from "./core/timingEngine";
 import { Studio } from "./components/Studio";
 import { MessageForwardDialog } from "./components/MessageForwardDialog";
-import { forwardedMessage } from "./core/forwardMessage";
+import { ChatImageDialog } from "./components/ChatImageDialog";
+import type { ChatImageDraft, ChatImageTarget } from "./core/chatImage";
+import { forwardedMessage, nextMessageTime } from "./core/forwardMessage";
+import { newEpisode, addEpisodeChat, EPISODE_SCENE_LIMIT, type Episode } from "./core/episode";
 import { EpisodeStudio } from "./components/EpisodeStudio";
 import { canRepeatScene, resolveSceneRange, type SceneRange } from "./core/rehearsal";
 import "./studio.css";
 import { WhatsAppStage } from "./components/WhatsAppStage";
+import { receiptStory } from "./presets/receiptStory";
+import { MessageEvidenceDialog } from "./components/MessageEvidenceDialog";
 import { ExportModal } from "./components/ExportModal";
 import { ApiKeyModal } from "./components/ApiKeyModal";
+import { PerspectiveDialog } from "./components/StoryPartsRibbon";
+import { partTitle, privateThreads, reorderStoryParts, storyParts, type PartOptions } from "./core/storyParts";
+import { getStoredGeminiApiKey } from "./core/aiProvider";
 
 export default function App() {
   const [sessions, setSessions] = useState<ChatSession[]>(DEFAULT_PRESET_SKITS);
@@ -60,9 +69,13 @@ export default function App() {
 
   // Modals
   const [forwardSource, setForwardSource] = useState<ChatMessage | null>(null);
+  const [imageTarget, setImageTarget] = useState<ChatImageTarget | null>(null);
+  const [exportEpisode, setExportEpisode] = useState<Episode | null>(null);
+  const [detail, setDetail] = useState<{ id: string; mode: "evidence" | "cue" } | null>(null);
   const [episodeStudioOpen, setEpisodeStudioOpen] = useState(false);
   const [isExportModalOpen, setIsExportModalOpen] = useState(false);
   const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState(false);
+  const [perspectiveId, setPerspectiveId] = useState("");
   const [toastMsg, setToastMsg] = useState("");
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [aiError, setAiError] = useState("");
@@ -105,7 +118,14 @@ export default function App() {
       const selected = loaded.find(story => story.id === requestedId) || loaded[0];
       setSessions(loaded);
       setActiveSessionId(selected.id);
-      setVisibleCount(selected.messages.length);
+      let restoredCount = selected.messages.length;
+      try {
+        const raw = sessionStorage.getItem("lvnchat-playhead");
+        const saved = raw && JSON.parse(raw);
+        if (saved?.id === selected.id && Number.isInteger(saved.count) && saved.count >= 0
+          && (saved.count === 0 || selected.messages[saved.count - 1]?.id === saved.messageId)) restoredCount = saved.count;
+      } catch { /* Storage is optional. */ }
+      setVisibleCount(restoredCount);
       setStoriesLoaded(true);
       if (!stored.length) for (const session of loaded) await saveChatSession(session);
     }).catch(() => { if (!disposed) setAiError("Could not load saved chats. Your stored data has not been replaced."); });
@@ -145,6 +165,13 @@ export default function App() {
   const visibleMessages = useMemo(() => {
     return activeSession.messages.slice(0, visibleCount);
   }, [activeSession.messages, visibleCount]);
+
+  useEffect(() => {
+    if (!storiesLoaded) return;
+    try { sessionStorage.setItem("lvnchat-playhead", JSON.stringify({
+      id: activeSession.id, count: visibleCount, messageId: activeSession.messages[visibleCount - 1]?.id,
+    })); } catch { /* Playback still works without session storage. */ }
+  }, [storiesLoaded, activeSession, visibleCount]);
 
   const activeTypingMsg =
     isPlaying && isTypingVisible && visibleCount < activeSession.messages.length
@@ -487,7 +514,8 @@ export default function App() {
     triggerAutoVoiceNotePlayback,
   ]);
 
-  const handleSelectSession = (id: string) => {
+  const handleSelectSession = (id: string, start?: number) => {
+    setPerspectiveId("");
     setSceneLoop(null);
     clearLoopReceipts();
     liveRequestRef.current?.controller.abort();
@@ -500,7 +528,7 @@ export default function App() {
     setReplyingTo(null);
     setDraftMessage("");
     setAutoComposerText("");
-    setVisibleCount(sessions.find((s) => s.id === id)?.messages.length || 0);
+    setVisibleCount(start ?? sessionsRef.current.find((s) => s.id === id)?.messages.length ?? 0);
     setIsTypingVisible(false);
     setIsPlaying(false);
   };
@@ -525,10 +553,11 @@ export default function App() {
   const handleGenerate = async (
     prompt: string,
     genre: string,
-    length: "short" | "standard" | "epic",
+    messageCount: number,
     chatType: "auto" | "direct" | "group" = "auto",
     includeVoiceNotes = false,
     direction?: Parameters<typeof generateSkitWithGemini>[0]["direction"],
+    plannedParts = 1,
   ) => {
     if (isGenerating) return false;
     setAiError("");
@@ -543,11 +572,12 @@ export default function App() {
           | "mental-health"
           | "landlord"
           | "general",
-        length,
+        messageCount,
         chatType,
         includeVoiceNotes,
         direction,
       });
+      newSession.plannedParts = plannedParts;
       newSession.participants = await Promise.all(newSession.participants.map(async person => {
         const brand = await autoResolveParticipantBrand(person);
         return brand.matched ? {
@@ -573,9 +603,9 @@ export default function App() {
       });
       await saveChatSession(newSession);
       setSessions((prev) => [newSession, ...prev]);
-      setActiveSessionId(newSession.id);
-      setVisibleCount(0);
-      setIsPlaying(true);
+      handleSelectSession(newSession.id);
+      positionPlayback(0);
+      setPerspectiveId(newSession.id);
       showToast(
         `Generated with ${newSession.generation?.provider || "AI"}: ${newSession.isGroup ? "Group Chat" : "1-on-1 Chat"}: "${newSession.title}" (${newSession.messages.length} messages)!`,
       );
@@ -589,40 +619,115 @@ export default function App() {
     }
   };
 
-  // Generate the next part from bounded transcript context and current story state.
-  const handleGenerateSequel = async (directorNote = "") => {
-    if (isGeneratingSequel) return;
+  const partWrite = useRef(false);
+  const saveConnectedChats = async (changes: ChatSession[]) => {
+    await saveChatSessions(changes);
+    const byId = new Map(changes.map(chat => [chat.id, chat]));
+    sessionsRef.current = [...changes, ...sessionsRef.current.filter(chat => !byId.has(chat.id))];
+    setSessions(sessionsRef.current);
+  };
+
+  const handleGenerateSequel = async (input: string | PartOptions = "") => {
+    if (partWrite.current) return false;
+    const options: PartOptions = typeof input === "string" ? { format: "continue", count: 24, note: input, generate: true } : input;
+    const all = sessionsRef.current;
+    const series = storyParts(all, sourceSession);
+    const parent = series.at(-1) || sourceSession;
+    const owner = parent.participants.find(person => person.id === parent.povParticipantId);
+    if (!owner) return false;
+    partWrite.current = true;
     setAiError("");
     setIsGeneratingSequel(true);
     try {
-      const sequelSession = await generateSequelPart(
-        activeSession,
-        sessions,
-        directorNote,
-      );
-      setSessions((prev) => [sequelSession, ...prev]);
-      setActiveSessionId(sequelSession.id);
-      setVisibleCount(0);
-      setIsPlaying(true);
-      await saveChatSession(sequelSession);
-      showToast(
-        `Part ${sequelSession.partNumber} generated with ${sequelSession.generation?.provider || "AI"}.`,
-      );
+      const previousThreads = privateThreads(all, parent);
+      const roster = [...new Map([parent, ...previousThreads].flatMap(chat => chat.participants).map(person => [person.id, person])).values()];
+      const contacts = roster.filter(person => person.id !== owner.id);
+      const inbox = options.format === "inbox";
+      const isGroup = options.format === "group" || options.format === "continue" && parent.isGroup;
+      const contact = contacts.find(person => person.id === options.contactId) || contacts[0];
+      if (!isGroup && !contact) throw new Error("Add another character before creating the next part.");
+      const cast = isGroup ? roster.slice(0, 8) : [owner, contact!];
+      if (isGroup && cast.length < 3 && !options.generate) {
+        const used = new Set(cast.map(person => person.name.toLowerCase()));
+        let name = "Guest";
+        while (used.has(name.toLowerCase())) name += " 2";
+        cast.push({ id: crypto.randomUUID(), name, color: "#555", avatarType: "procedural-logo" });
+      }
+      const common = { parentChatId: parent.id, partNumber: series.length + 1, plannedParts: Math.max(series.length + 1, series[0]?.plannedParts || 1), updatedAt: Date.now() };
+      const blankPart = (participants: Participant[], title: string): ChatSession => ({
+        ...parent, ...common, id: crypto.randomUUID(), title, participants,
+        povParticipantId: owner.id, isGroup: participants.length >= 3, messages: [], endingType: "none", endingCallerName: undefined,
+        continuityMemory: undefined, generation: undefined, inboxFolder: false, inboxPartId: undefined, createdAt: Date.now(),
+      });
+      const title = isGroup ? partTitle(parent.title) : contact!.name;
+      const generated = options.generate
+        ? await generateSequelPart(parent, all, options.note, parent.messages.some(line => line.mediaType === "voice-note"), undefined,
+          { chatType: isGroup ? "group" : "direct", cast, count: Math.max(options.count, isGroup ? 3 : 2, cast.length) })
+        : blankPart(cast, title);
+      const next = { ...generated, ...common, partLabel: options.label?.trim(), branchOrigin: undefined, inboxCue: undefined, inboxPartId: undefined, inboxFolder: inbox };
+      const threads = inbox ? contacts.filter(person => person.id !== contact?.id).map(person => ({
+        ...blankPart([owner, person], person.name), inboxPartId: next.id,
+      })) : [];
+      await saveConnectedChats([next, ...threads]);
+      handleSelectSession(next.id, 0);
+      if (next.messages.length) setPerspectiveId(next.id);
+      showToast(`Part ${next.partNumber} added.`);
+      return true;
     } catch (err: unknown) {
       const msg =
         err instanceof Error ? err.message : "Sequel generation failed.";
       setAiError(msg);
+      return false;
     } finally {
+      partWrite.current = false;
       setIsGeneratingSequel(false);
     }
   };
 
-  // Self-Injection ("Add Me to the Group")
+  const handlePartOrder = async (ids: string[]) => {
+    if (partWrite.current) return;
+    const all = sessionsRef.current;
+    const parts = storyParts(all, sourceSession);
+    if (ids.length !== parts.length || ids.some(id => !parts.some(part => part.id === id))) return;
+    partWrite.current = true;
+    try {
+      await saveConnectedChats(reorderStoryParts(ids.map(id => parts.find(part => part.id === id)!), all));
+      showToast("Part order and continuation links updated.");
+    } catch { showToast("Could not save the new part order."); }
+    finally { partWrite.current = false; }
+  };
+
+  const draftInboxThread = async () => {
+    const thread = sourceSession;
+    const all = sessionsRef.current;
+    const parent = all.find(chat => chat.id === thread.parentChatId);
+    if (!parent || thread.messages.length || partWrite.current) return;
+    partWrite.current = true;
+    setIsGeneratingSequel(true); setAiError("");
+    try {
+      const result = await generateSequelPart(parent, all, "Open this character’s private thread after the last part.", false, undefined,
+        { chatType: "direct", cast: thread.participants, count: 10, povId: thread.povParticipantId });
+      const latest = sessionsRef.current.find(chat => chat.id === thread.id);
+      if (!latest || latest.messages.length) throw new Error("The thread changed. Your existing dialogue was kept.");
+      await saveConnectedChats([{ ...latest, messages: result.messages, generation: result.generation, endingType: result.endingType }]);
+      if (selectedIdRef.current === thread.id) { positionPlayback(0); setPerspectiveId(thread.id); }
+    } catch (error) { setAiError(error instanceof Error ? error.message : "Could not generate this thread."); }
+    finally { setIsGeneratingSequel(false); partWrite.current = false; }
+  };
+
   const handleInjectUserPersona = async (
     name: string,
     avatarDataUrl?: string,
   ) => {
-    const userPersonaId = `user-persona-${Date.now()}`;
+    const original = sessionsRef.current.find(item => item.id === selectedIdRef.current);
+    if (!original) return;
+    const chat = atPlayhead(original);
+    if (!chat?.isGroup || liveRequestRef.current) return;
+    if (chat.participants.some(person => person.name.trim().toLowerCase() === name.toLowerCase())) {
+      showToast("That name is already in the group. Choose a different name.");
+      return;
+    }
+    const userPersonaId = crypto.randomUUID();
     const newParticipant: Participant = {
       id: userPersonaId,
       name,
@@ -637,29 +742,78 @@ export default function App() {
     const joinSystemMsg: ChatMessage = {
       id: `sys-join-${Date.now()}`,
       type: "system",
-      senderId: "sys",
+      senderId: userPersonaId,
       senderName: "System",
-      text: `${name} joined using this group's invite link`,
-      time: "12:00",
+      text: `${name} joined the group`,
+      time: nextMessageTime(chat.messages.at(-1)?.time),
       isMe: false,
     };
 
     const updatedSession: ChatSession = {
-      ...activeSession,
-      participants: [...activeSession.participants, newParticipant],
+      ...chat,
+      participants: [...chat.participants, newParticipant],
       povParticipantId: userPersonaId,
+      endingType: "none",
+      endingCallerName: undefined,
+      updatedAt: Date.now(),
       messages: [
-        ...activeSession.messages.slice(0, visibleCount),
+        ...chat.messages,
         joinSystemMsg,
       ],
     };
 
-    setSessions((prev) =>
-      prev.map((s) => (s.id === updatedSession.id ? updatedSession : s)),
-    );
-    setVisibleCount((c) => c + 1);
-    await saveChatSession(updatedSession);
-    showToast(`You joined as "${name}"!`);
+    const controller = new AbortController();
+    const request = { id: chat.id, controller };
+    liveRequestRef.current = request;
+    setIsAiThinking(true);
+    try {
+      await saveConnectedChats([updatedSession]);
+      if (controller.signal.aborted) return;
+      if (chat.id !== original.id) {
+        liveRequestRef.current = null;
+        handleSelectSession(chat.id, updatedSession.messages.length);
+        liveRequestRef.current = request;
+        setIsAiThinking(true);
+      }
+      positionPlayback(updatedSession.messages.length);
+      setLiveRepliesEnabled(true);
+      showToast(`You joined as ${name}.`);
+      if (!getStoredGeminiApiKey()) return;
+      const result = await generateLiveTurn(updatedSession, joinSystemMsg, sessionsRef.current, controller.signal);
+      if (controller.signal.aborted) return;
+      const latest = sessionsRef.current.find(item => item.id === chat.id);
+      const joined = latest && applyLiveResult(latest, updatedSession, result.messages, result.memory);
+      if (joined) {
+        await saveConnectedChats([joined]);
+        if (selectedIdRef.current === chat.id) positionPlayback(updatedSession.messages.length, true);
+      }
+    } catch (error) {
+      if (!controller.signal.aborted) setAiError(error instanceof Error ? error.message : "Could not complete the group join.");
+    } finally {
+      if (liveRequestRef.current === request) { liveRequestRef.current = null; setIsAiThinking(false); }
+    }
+  };
+
+  function atPlayhead(chat: ChatSession, count = visibleCount) {
+    if (count >= chat.messages.length) return chat;
+    return branchAtMessage(chat, chat.messages[count - 1]?.id ?? null);
+  }
+  const takeOver = async (count = visibleCount) => {
+    if (partWrite.current || liveRequestRef.current) return;
+    const branch = atPlayhead(sourceSession, count);
+    setIsPlaying(false);
+    if (branch.id !== sourceSession.id) {
+      partWrite.current = true;
+      try {
+        await saveConnectedChats([branch]);
+        if (selectedIdRef.current !== sourceSession.id) return;
+        handleSelectSession(branch.id, branch.messages.length);
+      } catch { showToast("Could not save the takeover. Try again."); return; }
+      finally { partWrite.current = false; }
+    }
+    positionPlayback(branch.messages.length);
+    setLiveRepliesEnabled(true);
+    requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>('.fixed-preview textarea[aria-label="Preview message"]')?.focus());
   };
 
   // Send Manual Text Message or Quoted Reply
@@ -698,42 +852,57 @@ export default function App() {
     await appendUserMessageAndTriggerAi(newMsg, povParticipant);
   };
 
-  // Send Manual Photo / Meme Attachment from Preview Stage
-  const handleManualSendImage = async (
-    imageDataUrl: string,
-    caption?: string,
-  ) => {
-    const now = new Date();
-    const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-    const povParticipant =
-      activeSession.participants.find(
-        (p) => p.id === activeSession.povParticipantId,
-      ) || activeSession.participants[0];
+  async function saveMediaChat(chat: ChatSession) {
+    if (liveRequestRef.current?.id === chat.id) {
+      liveRequestRef.current.controller.abort();
+      liveRequestRef.current = null;
+      setIsAiThinking(false);
+    }
+    await saveChatSession(chat);
+    sessionsRef.current = sessionsRef.current.map(item => item.id === chat.id ? chat : item);
+    setSessions(sessionsRef.current);
+    if (selectedIdRef.current === chat.id) playWholeStoryFrom(chat.messages.length);
+  }
 
-    const newMsg: ChatMessage = {
-      id: `user-img-${crypto.randomUUID()}`,
-      type: "chat",
-      senderId: povParticipant.id,
-      senderName: povParticipant.name,
-      color: povParticipant.color,
-      badge: povParticipant.badge,
-      text: caption || "[Image attached]",
-      time: timeStr,
-      isMe: true,
-      mediaType: "image",
-      mediaUrl: imageDataUrl,
-      replyTo: replyingTo
-        ? {
-            targetId: replyingTo.id,
-            senderName: replyingTo.senderName,
-            text: replyingTo.text,
-            color: replyingTo.color || "#00a884",
-          }
-        : undefined,
-    };
-
-    await appendUserMessageAndTriggerAi(newMsg, povParticipant);
+  const openChatImage = (message?: ChatMessage) => {
+    setIsPlaying(false);
+    stopAutoVoiceNote();
+    setImageTarget({ sessionId: sourceSession.id, message, caption: message ? undefined : draftMessage.trim() });
   };
+
+  async function attachChatImage(target: ChatImageTarget, draft: ChatImageDraft) {
+    const chat = sessionsRef.current.find(item => item.id === target.sessionId);
+    if (!chat) throw new Error("The chat is no longer available.");
+    const sender = chat.participants.find(person => person.id === draft.senderId);
+    if (!sender) throw new Error("The selected sender is no longer in the chat.");
+    const attachment = { mediaType: "image" as const, mediaUrl: draft.dataUrl, text: draft.caption, imageIdea: undefined };
+    let messages: ChatMessage[];
+    if (target.message) {
+      const original = chat.messages.find(item => item.id === target.message?.id);
+      if (!original || original.type !== "chat" || original.mediaType === "voice-note") {
+        throw new Error("The selected line can no longer receive a photo.");
+      }
+      messages = chat.messages.map(item => item.id === original.id ? { ...item, ...attachment } : item);
+    } else {
+      const quoted = replyingTo && chat.messages.find(line => line.id === replyingTo.id);
+      const replyTo = quoted ? { targetId: quoted.id, senderName: quoted.senderName, text: quoted.text, color: quoted.color } : undefined;
+      const line: ChatMessage = {
+        id: crypto.randomUUID(), type: "chat", senderId: sender.id, senderName: sender.name, color: sender.color, badge: sender.badge,
+        time: nextMessageTime(chat.messages.at(-1)?.time), isMe: sender.id === chat.povParticipantId, replyTo, ...attachment,
+      };
+      if (draft.askForReply && liveRepliesEnabled && line.isMe && selectedIdRef.current === chat.id) {
+        if (liveRequestRef.current) throw new Error("Wait for the current live reply to finish.");
+        setImageTarget(null);
+        void appendUserMessageAndTriggerAi(line, sender);
+        return;
+      }
+      messages = [...chat.messages, line];
+    }
+    await saveMediaChat({ ...chat, messages, updatedAt: Date.now() });
+    if (!target.message && selectedIdRef.current === chat.id) { setDraftMessage(""); setReplyingTo(null); }
+    setImageTarget(null);
+    showToast(target.message ? "Image attached." : "Image sent to the chat.");
+  }
 
   // Send Manual Expressive Human Voice Note from Preview Stage
   const handleManualSendVoiceNote = async (
@@ -827,6 +996,8 @@ export default function App() {
     try {
       // Append to the complete script, never truncate it to the playback cursor.
       const updatedSession = retry ? current : appendUserTurn(current, newMsg);
+      await saveChatSession(updatedSession);
+      if (controller.signal.aborted) return;
       sessionsRef.current = sessionsRef.current.map(s => s.id === current.id ? updatedSession : s);
       setSessions(sessionsRef.current);
       setVisibleCount(updatedSession.messages.length);
@@ -834,7 +1005,6 @@ export default function App() {
       setIsTypingVisible(false); setAutoComposerText("");
       triggerReceiptProgression(newMsg.id, 1);
       if (soundEnabled) playPlatformMessageSound(current.platform || "whatsapp", "outgoing");
-      await saveChatSession(updatedSession);
       if (!liveRepliesEnabled || controller.signal.aborted) return;
       const result = await generateLiveTurn(updatedSession, newMsg, sessionsRef.current, controller.signal);
       if (controller.signal.aborted) return;
@@ -842,9 +1012,9 @@ export default function App() {
       const merged = latest && applyLiveResult(latest, updatedSession, result.messages, result.memory);
       if (!merged) { showToast("The chat changed while AI was responding. The outdated reply was discarded."); return; }
       const finalSession = { ...merged, generation: result.generation };
+      await saveChatSession(finalSession);
       sessionsRef.current = sessionsRef.current.map(s => s.id === current.id ? finalSession : s);
       setSessions(sessionsRef.current);
-      await saveChatSession(finalSession);
       if (selectedIdRef.current === current.id) setIsPlaying(true);
     } catch (error) {
       if (!controller.signal.aborted) setAiError(error instanceof Error ? error.message : "Reply failed. Your message is saved.");
@@ -853,6 +1023,16 @@ export default function App() {
     }
   };
 
+  const openThread = async (id: string) => {
+    const thread = sessionsRef.current.find(chat => chat.id === id);
+    if (thread?.inboxCue && !thread.inboxCue.opened) {
+      try { await saveConnectedChats([{ ...thread, inboxCue: { ...thread.inboxCue, opened: true } }]); }
+      catch { showToast("Could not mark the thread as read."); }
+    }
+    handleSelectSession(id);
+  };
+  const incoming = sourceSession.isGroup && sessions.find(chat => chat.inboxPartId === sourceSession.id && chat.inboxCue && !chat.inboxCue.opened
+    && visibleMessages.some(line => line.id === chat.inboxCue?.messageId));
   const displayedComposerText = draftMessage || autoComposerText;
 
   if (!storiesLoaded && !aiError) return <BootScreen label="Opening your workspace…" />;
@@ -862,10 +1042,38 @@ export default function App() {
       <Studio
         session={sourceSession}
         sessions={sessions}
-        onSelect={handleSelectSession}
+        onSelect={id => void openThread(id)}
+        onDemo={async () => {
+          const [group, dm] = receiptStory();
+          try { await saveConnectedChats([group, dm]); handleSelectSession(group.id, 0); setPerspectiveId(group.id); return true; }
+          catch { showToast("Could not save the sample story."); return false; }
+        }}
         onDelete={handleDeleteSession}
         onGenerate={handleGenerate}
         onSequel={handleGenerateSequel}
+        onReturnToOriginal={handleSelectSession}
+        onRepair={async (snapshot, index, text) => {
+          const latest = sessionsRef.current.find(chat => chat.id === snapshot.id);
+          const original = snapshot.messages[index];
+          if (!latest || latest.messages.find(line => line.id === original.id) !== original) throw new Error("The line changed. Review it again.");
+          const messages = latest.messages.map(line => line.id === original.id
+            ? { ...line, text, forwarded: false, replyTo: undefined, forwardedFromId: undefined } : line);
+          await saveConnectedChats([{...latest, messages, continuityMemory: undefined, updatedAt: Date.now()}]);
+        }}
+        onPartOrder={handlePartOrder}
+        onDraftThread={draftInboxThread}
+        onExportParts={() => {
+          const scenes = storyParts(sessions, sourceSession).flatMap(part => {
+            const threads = privateThreads(sessions, part);
+            return [part, ...threads.filter(thread => thread.id !== part.id)].filter(chat => chat.messages.length);
+          });
+          if (!scenes.length) return showToast("Add a message before exporting your parts.");
+          if (scenes.length > EPISODE_SCENE_LIMIT) return showToast(`Episode exports support up to ${EPISODE_SCENE_LIMIT} chats. Select scenes in Episode Studio.`);
+          setExportEpisode(scenes.reduce(addEpisodeChat, { ...newEpisode(), title: partTitle(scenes[0].title) }));
+          setIsPlaying(false);
+          setEpisodeStudioOpen(true);
+        }}
+        onTakeOver={() => void takeOver()}
         onInject={handleInjectUserPersona}
         generationError={aiError}
         generating={isGenerating}
@@ -894,7 +1102,9 @@ export default function App() {
           );
         }}
         onForward={setForwardSource}
+        onImage={openChatImage}
         onEpisodes={() => {
+          setExportEpisode(null);
           playWholeStoryFrom(visibleCount);
           setEpisodeStudioOpen(true);
         }}
@@ -953,10 +1163,18 @@ export default function App() {
             onComposerTextChange={setDraftMessage}
             onSendMessage={handleManualSend}
             onSendVoiceNote={handleManualSendVoiceNote}
-            onSendImage={handleManualSendImage}
+            onImage={openChatImage}
             onUpdateMessage={(id, patch) => commit(sourceSession.messages.map(m => m.id === id ? { ...m, ...patch } : m))}
             replyingTo={replyingTo}
             onStartReply={setReplyingTo}
+            onInspect={(id, mode) => { setIsPlaying(false); setDetail({ id, mode }); }}
+            incomingName={incoming ? incoming.title : undefined}
+            onOpenIncoming={() => { if (incoming) void openThread(incoming.id); }}
+            onReturnToGroup={sourceSession.inboxCue && sourceSession.inboxPartId ? () => {
+              const group = sessions.find(chat => chat.id === sourceSession.inboxPartId);
+              if (group) handleSelectSession(group.id, group.messages.findIndex(line => line.id === sourceSession.inboxCue?.messageId) + 1);
+            } : undefined}
+            onTakeOverAt={count => void takeOver(count)}
             onForward={setForwardSource}
             onCancelReply={() => setReplyingTo(null)}
             autoPlayingVnId={autoPlayingVnId}
@@ -1030,26 +1248,56 @@ export default function App() {
           </div>
         )}
       </div>
+      {detail && <MessageEvidenceDialog key={detail.id} chats={sessions} chat={sourceSession} messageId={detail.id} mode={detail.mode}
+        onClose={() => setDetail(null)} onJump={(id, count) => { setDetail(null); handleSelectSession(id, count); }}
+        onSchedule={async (contactId, text) => {
+          const chat = sessionsRef.current.find(item => item.id === sourceSession.id);
+          const owner = chat?.participants.find(person => person.id === chat.povParticipantId);
+          const contact = chat?.participants.find(person => person.id === contactId);
+          const trigger = chat?.messages.find(line => line.id === detail.id);
+          if (!chat || !owner || !contact || !trigger) throw new Error("The source message or cast changed.");
+          const thread: ChatSession = { id: crypto.randomUUID(), title: contact.name, participants: [owner, contact],
+            platform: chat.platform, isGroup: false, povParticipantId: owner.id, partNumber: chat.partNumber, endingType: "none",
+            parentChatId: chat.id, inboxPartId: chat.id, inboxCue: { messageId: trigger.id, opened: false },
+            createdAt: Date.now(), updatedAt: Date.now(), messages: [{ id: crypto.randomUUID(), senderId: contact.id,
+              type: "chat", senderName: contact.name, text, time: trigger.time, isMe: false, color: contact.color }] };
+          await saveConnectedChats([thread]); setDetail(null); showToast("Private message scheduled.");
+        }} />}
       {forwardSource && <MessageForwardDialog message={forwardSource} chats={sessions} currentId={sourceSession.id}
-        onClose={() => setForwardSource(null)} onForward={async (id, senderId) => {
-          if (liveRequestRef.current?.id === id) {
-            liveRequestRef.current.controller.abort();
-            liveRequestRef.current = null;
-            setIsAiThinking(false);
-          }
+        onClose={() => setForwardSource(null)} onForward={async (id, senderId, time, openChat) => {
           const target = sessionsRef.current.find(chat => chat.id === id);
           const sender = target?.participants.find(person => person.id === senderId);
           if (!target || !sender) throw new Error("The destination chat changed.");
-          const message = forwardedMessage(forwardSource, sender, target.messages.at(-1)?.time || "12:00", target.povParticipantId);
-          const updated = { ...target, messages: [...target.messages, message], updatedAt: Date.now() };
-          await saveChatSession(updated);
-          setSessions(previous => previous.map(chat => chat.id === id ? updated : chat));
-          if (selectedIdRef.current === id) playWholeStoryFrom(updated.messages.length);
+          const message = forwardedMessage(forwardSource, sender, time, target.povParticipantId);
+          const cueIndex = sourceSession.inboxPartId === target.id && sourceSession.inboxCue
+            ? target.messages.findIndex(line => line.id === sourceSession.inboxCue?.messageId) : -1;
+          const destination = cueIndex >= 0 && cueIndex + 1 < target.messages.length
+            ? branchAtMessage(target, target.messages[cueIndex].id) : target;
+          const updated = { ...destination, messages: [...destination.messages, message], updatedAt: Date.now() };
+          if (destination.id !== target.id) await saveConnectedChats([updated]);
+          else await saveMediaChat(updated);
+          if (openChat && selectedIdRef.current !== updated.id) {
+            handleSelectSession(updated.id);
+            setVisibleCount(updated.messages.length);
+          }
           setForwardSource(null);
-          showToast(`Forwarded to ${target.title}.`);
+          showToast(destination.id === target.id ? `Forwarded to ${target.title}.` : "Forwarded at this moment in a new branch.");
         }} />}
+      {perspectiveId === sourceSession.id && <PerspectiveDialog
+        person={sourceSession.participants.find(person => person.id === sourceSession.povParticipantId) || sourceSession.participants[0]}
+        group={sourceSession.isGroup}
+        onClose={() => { setPerspectiveId(""); positionPlayback(sourceSession.messages.length); }}
+        onWatch={() => { setPerspectiveId(""); positionPlayback(0, true); }}
+        onTakeOver={() => { setPerspectiveId(""); takeOver(); }}
+        onJoin={name => { setPerspectiveId(""); void handleInjectUserPersona(name); }}
+      />}
+      {imageTarget && (() => {
+        const chat = sessions.find(item => item.id === imageTarget.sessionId);
+        return chat && <ChatImageDialog target={imageTarget} chat={chat} allowReply={liveRepliesEnabled} onClose={() => setImageTarget(null)}
+          onAttach={draft => attachChatImage(imageTarget, draft)} />;
+      })()}
       {episodeStudioOpen && (
-        <EpisodeStudio
+        <EpisodeStudio initialEpisode={exportEpisode}
           chats={sessions}
           activeChatId={sourceSession.id}
           darkMode={darkMode}

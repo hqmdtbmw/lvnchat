@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { PerspectiveDialog } from "./StoryPartsRibbon";
+import type { Participant } from "../types/chat";
 import {
   Maximize,
   Minimize,
@@ -15,6 +17,10 @@ export function PreviewFrame({
   onRestart,
   speed,
   onSpeed,
+  perspective,
+  group = false,
+  onTakeOver,
+  onJoin,
 }: {
   children: ReactNode;
   desktop: boolean;
@@ -23,11 +29,16 @@ export function PreviewFrame({
   onRestart: () => void;
   speed: number;
   onSpeed: () => void;
+  perspective?: Participant;
+  group?: boolean;
+  onTakeOver?: () => void;
+  onJoin?: (name: string) => void;
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   const [full, setFull] = useState(false);
   const [controls, setControls] = useState(true);
+  const [showPerspective, setShowPerspective] = useState(false);
   const width = desktop ? 900 : 390,
     height = desktop ? 650 : 780;
   useEffect(() => {
@@ -50,7 +61,7 @@ export function PreviewFrame({
     };
     document.addEventListener("keydown", key);
     const change = () => {
-      if (!document.fullscreenElement) setFull(false);
+      if (!document.fullscreenElement) { setFull(false); setShowPerspective(false); }
     };
     document.addEventListener("fullscreenchange", change);
     return () => {
@@ -64,6 +75,8 @@ export function PreviewFrame({
       setFull(false);
     } else {
       setFull(true);
+      if (playing) onPlay();
+      setShowPerspective(Boolean(perspective));
       try {
         await host.current?.requestFullscreen();
       } catch {
@@ -85,6 +98,10 @@ export function PreviewFrame({
         </div>
       </div>
       <div className="floating-preview-controls">
+        {perspective && <button className="preview-pov" type="button" title="Chat perspective" onClick={() => {
+          if (playing) onPlay();
+          setShowPerspective(true);
+        }}>As {perspective.name}</button>}
         {controls && (
           <>
             <button
@@ -118,6 +135,11 @@ export function PreviewFrame({
           <MoreHorizontal size={18} />
         </button>
       </div>
+      {showPerspective && perspective && <PerspectiveDialog person={perspective} group={group}
+        onClose={() => setShowPerspective(false)}
+        onWatch={() => { setShowPerspective(false); if (!playing) onPlay(); }}
+        onTakeOver={() => { setShowPerspective(false); onTakeOver?.(); }}
+        onJoin={name => { setShowPerspective(false); onJoin?.(name); }} />}
     </div>
   );
 }

@@ -2,6 +2,19 @@
 
 React/TypeScript chat-story editor with OpenRouter, Gemini, OpenAI and Groq generation.
 
+## Repository and push destination
+
+Push LvnChat changes to [hqmdtbmw/lvnchat](https://github.com/hqmdtbmw/lvnchat) on branch `main`. The Git remote is `origin` and the GitHub account is `hqmdtbmw`.
+
+```sh
+git remote -v
+npm test
+npm run build
+git push origin main
+```
+
+For a fresh clone, use `git clone https://github.com/hqmdtbmw/lvnchat.git`. Use Git Credential Manager or GitHub CLI to sign in. Keep keys, local data and build outputs out of commits. Deploying the built app to Firebase is a separate step.
+
 ## Run
 
 - `npm install`
@@ -22,7 +35,9 @@ Memory is a replacement snapshot with transcript fingerprinting. Corrections rep
 
 Input is limited to 12,000 characters. Explicit requests of 2–60 messages override the length preset. Default ranges are 15–18, 22–28 and 34–44 messages. Output budgets and bounded retries limit cost. Provider-reported usage is saved on the session and shown in Appearance. Usage from malformed responses may be absent; the provider's billing dashboard is authoritative.
 
-Voice notes retain per-message emotions. Spoken text no longer receives stock interjections. If real voice synthesis fails, the app reports it instead of exporting meaningless placeholder audio. Image attachments currently provide caption context only, not visual understanding.
+Voice notes retain per-message emotions. Spoken text no longer receives stock interjections. If real voice synthesis fails, the app reports it instead of exporting meaningless placeholder audio. Image attachments provide caption context to the dialogue model.
+
+Use the paperclip in Preview or **Add an image** in a message’s options to upload or generate a picture. The image dialog supports a style, framing, optional nearby dialogue, a sender, and a caption. An explicit photo beat can produce one suggested image description in story generation. The text model suggestion never calls an image provider. Generation and attaching each require a separate action. Pollinations uses the browser user’s credits and key. Gemini Nano Banana 2 Lite requires billed API access.
 
 ## Cast artwork
 

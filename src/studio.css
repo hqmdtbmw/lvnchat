@@ -2471,6 +2471,9 @@
   .editor-footer {
     padding: 4px 6px;
   }
+  .studio-main:has(.story-part-bar) {
+    grid-template-rows: auto auto auto minmax(0, 1fr);
+  }
   .studio-main .library-view {
     grid-row: 2 / 4;
     overflow: auto;

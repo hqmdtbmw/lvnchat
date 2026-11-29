@@ -214,6 +214,7 @@ interface FrameRenderParams {
   showEndingOverlay?: boolean;
   smoothScrollY?: number;
   measureOnly?: boolean;
+  onLayout?: (bubbles: { top: number; bottom: number; keepWithPrevious?: boolean }[], viewport: number) => void;
 }
 
 export function renderCanvasFrame(params: FrameRenderParams): number {
@@ -469,6 +470,7 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
     showSender: boolean;
     hasReply: boolean;
     isFirst: boolean;
+    imageHeight?: number;
   }
 
   const items: LayoutItem[] = [];
@@ -498,7 +500,7 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
       return;
     }
 
-    const lines = msg.mediaType === "voice-note" ? [] : wrapCanvasText(ctx, msg.text, maxBubbleW - 26);
+    const lines = msg.mediaType === "voice-note" || !msg.text.trim() ? [] : wrapCanvasText(ctx, msg.text, maxBubbleW - 26);
     let contentW = 0;
     lines.forEach((l) => {
       contentW = Math.max(contentW, ctx.measureText(l).width);
@@ -534,9 +536,13 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
     );
     const textH =
       lines.length * 19 + (fitsInline || lines.length === 0 ? 0 : 14);
+    const photograph = msg.mediaType === "image" && msg.mediaUrl ? messageImageCache.get(msg.mediaUrl) : undefined;
+    const imageHeight = msg.mediaType === "image" && msg.mediaUrl
+      ? photograph ? Math.max(45, Math.min(290, Math.round((bubbleW - 12) * photograph.naturalHeight / photograph.naturalWidth))) : 114
+      : undefined;
     const mediaH =
-      msg.mediaType === "snake-selfie" || msg.mediaType === "image"
-        ? 124
+      imageHeight !== undefined ? imageHeight + 10
+        : msg.mediaType === "snake-selfie" ? 124
         : msg.mediaType === "voice-note"
           ? 52
           : 0;
@@ -560,6 +566,7 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
       showSender,
       hasReply,
       isFirst,
+      imageHeight,
     });
     cursorY += bubbleH + (msg.reactions?.length ? 20 : 0);
   });
@@ -572,6 +579,12 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
     cursorY += 46;
   }
 
+  params.onLayout?.(items.map((item, index) => {
+    const previous = items[index - 1]?.msg;
+    return { top: item.y, bottom: item.y + item.h + (item.msg.reactions?.length ? 20 : 0),
+      keepWithPrevious: !!previous && (item.msg.replyTo?.targetId === previous.id ||
+        previous.senderId !== item.msg.senderId && /[?？]$/.test(previous.text.trim()) && item.msg.text.length < 100) };
+  }), height - headerH - footerH);
   if (params.measureOnly) return cursorY + headerH + footerH + 24;
 
   // Compute authentic WhatsApp single-tick (✓) message IDs when endingType === "blocked"
@@ -760,15 +773,17 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
       const ix = bx + 6;
       const iy = innerY - 11;
       const iw = w - 12;
-      const ih = 114;
+      const ih = item.imageHeight ?? 114;
       const cachedImg = messageImageCache.get(msg.mediaUrl);
       ctx.save();
       drawRoundedRect(ctx, ix, iy, iw, ih, 6);
       ctx.clip();
       if (cachedImg) {
-        const factor = Math.max(iw / cachedImg.width, ih / cachedImg.height);
-        const dw = cachedImg.width * factor;
-        const dh = cachedImg.height * factor;
+        const factor = Math.min(iw / cachedImg.naturalWidth, ih / cachedImg.naturalHeight);
+        const dw = cachedImg.naturalWidth * factor;
+        const dh = cachedImg.naturalHeight * factor;
+        ctx.fillStyle = look?.quote || "rgba(0,0,0,.08)";
+        ctx.fillRect(ix, iy, iw, ih);
         ctx.drawImage(
           cachedImg,
           ix + (iw - dw) / 2,
@@ -781,7 +796,7 @@ export function renderCanvasFrame(params: FrameRenderParams): number {
         ctx.fillRect(ix, iy, iw, ih);
       }
       ctx.restore();
-      innerY += 122;
+      innerY += ih + 8;
     }
 
     if (msg.mediaType === "snake-selfie") {
